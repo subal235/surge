@@ -8,7 +8,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 const WS_URL = process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:8000';
 
 export interface WSMessage {
-  type: 'telemetry' | 'event' | 'score_update' | 'status';
+  type: 'telemetry' | 'event' | 'log' | 'score' | 'score_update' | 'status';
   run_id: string;
   payload: any;
 }
