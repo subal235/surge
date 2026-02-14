@@ -79,6 +79,14 @@ export interface Score {
   communication_score: number;
   overall_score: number;
   recommendation?: string;
+  component_scores?: {
+    safety: number;
+    recovery: number;
+    efficiency: number;
+    communication: number;
+    reliability?: number;
+    adaptability?: number;
+  };
 }
 
 export interface RunDetail extends Run {

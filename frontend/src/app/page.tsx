@@ -70,7 +70,7 @@ export default function Home() {
   const [score, setScore] = useState<Score | null>(null);
   const [logs, setLogs] = useState<Array<{message: string, level: string, timestamp: string}>>([]);
   const [loading, setLoading] = useState(true);
-  const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
+  const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' | 'info' } | null>(null);
   const [report, setReport] = useState<any | null>(null);
   const [llmProvider, setLlmProvider] = useState<'openai' | 'gemini'>('gemini');
   const [generatingReport, setGeneratingReport] = useState(false);
@@ -203,7 +203,7 @@ export default function Home() {
     setTimeout(() => setActiveChaosScenarios(prev => prev.filter(s => s !== scenarioId)), 60000);
   }
 
-  function showToast(message: string, type: 'success' | 'error') {
+  function showToast(message: string, type: 'success' | 'error' | 'info') {
     setToast({ message, type });
     setTimeout(() => setToast(null), 3000);
   }
@@ -223,12 +223,15 @@ export default function Home() {
     <div className="min-h-screen bg-[#070b14] text-slate-200">
       {/* Toast Overlay */}
       {toast && (
-        <div className={`fixed top-8 right-8 z-[100] px-6 py-4 rounded-2xl shadow-2xl animate-in fade-in slide-in-from-top-4 border backdrop-blur-xl ${toast.type === 'success'
-          ? 'bg-green-500/10 border-green-500/20 text-green-400'
-          : 'bg-red-500/10 border-red-500/20 text-red-400'
+        <div className={`fixed top-8 right-8 z-[100] px-6 py-4 rounded-2xl shadow-2xl animate-in fade-in slide-in-from-top-4 border backdrop-blur-xl ${
+          toast.type === 'success'
+            ? 'bg-green-500/10 border-green-500/20 text-green-400'
+            : toast.type === 'info'
+            ? 'bg-blue-500/10 border-blue-500/20 text-blue-400'
+            : 'bg-red-500/10 border-red-500/20 text-red-400'
           }`}>
           <div className="flex items-center gap-3 text-xs font-black tracking-widest uppercase font-display">
-            {toast.type === 'success' ? <CheckCircle className="w-5 h-5" /> : <AlertTriangle className="w-5 h-5" />}
+            {toast.type === 'success' ? <CheckCircle className="w-5 h-5" /> : toast.type === 'info' ? <Activity className="w-5 h-5" /> : <AlertTriangle className="w-5 h-5" />}
             {toast.message}
           </div>
         </div>
