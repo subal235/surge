@@ -1,0 +1,33 @@
+# Fast-starting Webots with VNC pre-installed
+FROM ghcr.io/cyberbotics/webots-docker/webots:r2025a-ubuntu22.04-ubuntu
+
+# Install all dependencies at build time (not runtime)
+RUN apt-get update && apt-get install -y \
+    x11vnc \
+    websockify \
+    git \
+    python3-pip \
+    build-essential \
+    python3-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install noVNC at build time
+WORKDIR /opt
+RUN git clone --quiet --depth 1 https://github.com/novnc/noVNC.git /opt/noVNC && \
+    git clone --quiet --depth 1 https://github.com/novnc/websockify /opt/noVNC/utils/websockify
+
+# Copy Python requirements and install
+COPY requirements.txt /simulation/requirements.txt
+RUN python3 -m pip install --no-cache-dir -r /simulation/requirements.txt
+
+# Copy optimized startup script
+COPY start_webots_fast.sh /simulation/start_webots_fast.sh
+RUN chmod +x /simulation/start_webots_fast.sh
+
+WORKDIR /simulation
+
+# Expose ports
+EXPOSE 1234 6080
+
+# Use the fast startup script
+CMD ["/bin/bash", "/simulation/start_webots_fast.sh"]

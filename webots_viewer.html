@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SURGE - Webots 3D Viewer</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        .status {
+            margin-top: 10px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        #viewer-container {
+            width: 100%;
+            height: calc(100vh - 100px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        webots-view {
+            width: 100%;
+            height: 100%;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .error {
+            background: #dc2626;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 SURGE - Webots 3D Simulation Viewer</h1>
+        <div class="status" id="status">Connecting to simulation...</div>
+    </div>
+
+    <div id="viewer-container">
+        <div class="loading">
+            <div class="spinner"></div>
+            <p>Connecting to Webots streaming server...</p>
+            <p style="opacity: 0.7; font-size: 14px;">ws://localhost:1234</p>
+        </div>
+    </div>
+
+    <!-- Webots Web Component -->
+    <script type="module">
+        import WebotsView from 'https://cdn.jsdelivr.net/npm/webots-view@R2023b/WebotsView.min.js';
+
+        const container = document.getElementById('viewer-container');
+        const statusEl = document.getElementById('status');
+
+        // Create webots-view element
+        const viewer = document.createElement('webots-view');
+        viewer.setAttribute('stream', 'ws://localhost:1234');
+        viewer.setAttribute('mode', 'x3d');
+
+        // Listen for connection events
+        viewer.addEventListener('connect', () => {
+            statusEl.textContent = '✅ Connected to simulation';
+            statusEl.style.color = '#10b981';
+            container.innerHTML = '';
+            container.appendChild(viewer);
+        });
+
+        viewer.addEventListener('disconnect', () => {
+            statusEl.textContent = '❌ Disconnected from simulation';
+            statusEl.style.color = '#ef4444';
+        });
+
+        viewer.addEventListener('error', (e) => {
+            console.error('Webots viewer error:', e);
+            container.innerHTML = `
+                <div class="error">
+                    <h2>❌ Connection Failed</h2>
+                    <p>Could not connect to Webots streaming server at ws://localhost:1234</p>
+                    <p style="margin-top: 20px; opacity: 0.8;">Make sure the Webots simulation is running.</p>
+                </div>
+            `;
+            statusEl.textContent = '❌ Connection error';
+            statusEl.style.color = '#ef4444';
+        });
+
+        // Try to connect
+        try {
+            container.appendChild(viewer);
+        } catch (error) {
+            console.error('Failed to create viewer:', error);
+            container.innerHTML = `
+                <div class="error">
+                    <h2>❌ Initialization Error</h2>
+                    <p>${error.message}</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

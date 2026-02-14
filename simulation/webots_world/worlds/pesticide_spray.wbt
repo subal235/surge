@@ -1,0 +1,1709 @@
+#VRML_SIM R2025a utf8
+
+WorldInfo {
+  title "SURGE Pesticide Spray Drone - Precision Agriculture"
+  basicTimeStep 32
+  contactProperties [
+    ContactProperties {
+      coulombFriction [0.6]
+    }
+  ]
+}
+
+Viewpoint {
+  position 0 -45 35
+  orientation 0.85 0.35 0.4 -0.85
+  follow "PesticideDrone"
+  followSmoothness 0.15
+}
+
+Background {
+  skyColor [0.60 0.75 0.90]
+  luminosity 0.7
+}
+
+DirectionalLight {
+  direction 0.3 0.6 -1
+  intensity 1.4
+  castShadows TRUE
+  color 0.90 0.95 1.0
+}
+
+DirectionalLight {
+  direction -0.4 -0.5 -0.7
+  intensity 0.7
+  castShadows TRUE
+  color 0.80 0.90 0.98
+}
+
+# Dramatic overhead lights with premium colors
+PointLight {
+  attenuation 0 0 0.02
+  intensity 2.5
+  location 0 0 15
+  color 0.95 0.98 1.0
+  castShadows TRUE
+}
+
+# Blue accent lights (matching UI primary #2b7cee)
+PointLight {
+  attenuation 0 0 0.03
+  intensity 2.0
+  location -20 -15 8
+  color 0.17 0.49 0.93
+  castShadows FALSE
+}
+
+PointLight {
+  attenuation 0 0 0.03
+  intensity 2.0
+  location 20 15 8
+  color 0.17 0.49 0.93
+  castShadows FALSE
+}
+
+# Cyan field marker lights (matching UI cyan #06b6d4)
+PointLight {
+  attenuation 0 0 0.05
+  intensity 1.8
+  location 0 25 6
+  color 0.02 0.71 0.83
+  castShadows FALSE
+}
+
+PointLight {
+  attenuation 0 0 0.05
+  intensity 1.8
+  location 0 -25 6
+  color 0.02 0.71 0.83
+  castShadows FALSE
+}
+
+# Green success lights for spray zones (matching UI success #10b981)
+PointLight {
+  attenuation 0 0 0.06
+  intensity 1.5
+  location -15 5 4
+  color 0.06 0.73 0.51
+  castShadows FALSE
+}
+
+PointLight {
+  attenuation 0 0 0.06
+  intensity 1.5
+  location 15 5 4
+  color 0.06 0.73 0.51
+  castShadows FALSE
+}
+
+# ═══════════════════════════════════════════════════════
+#  FARM GROUND
+# ═══════════════════════════════════════════════════════
+
+# Main soil base
+Solid {
+  translation 0 0 -0.15
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.45 0.32 0.18 }
+      }
+      geometry Box { size 80 70 0.3 }
+    }
+  ]
+  name "soil_ground"
+}
+
+# ═══════════════════════════════════════════════════════
+#  CROP FIELD 1: Wheat/Grain (golden rows) — PRIMARY SPRAY ZONE
+# ═══════════════════════════════════════════════════════
+
+# Field base (dark soil bed)
+Solid {
+  translation 0 5 0.01
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.35 0.25 0.12 }
+      }
+      geometry Box { size 30 20 0.04 }
+    }
+  ]
+  name "wheat_field_bed"
+}
+
+# Wheat rows (golden-green strips)
+Solid {
+  translation -12 5 0.25
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.70 0.65 0.25 }
+      }
+      geometry Box { size 1.2 18 0.5 }
+    }
+  ]
+  name "wheat_row_1"
+}
+
+Solid {
+  translation -8 5 0.25
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.68 0.63 0.22 }
+      }
+      geometry Box { size 1.2 18 0.5 }
+    }
+  ]
+  name "wheat_row_2"
+}
+
+Solid {
+  translation -4 5 0.25
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.72 0.67 0.28 }
+      }
+      geometry Box { size 1.2 18 0.5 }
+    }
+  ]
+  name "wheat_row_3"
+}
+
+Solid {
+  translation 0 5 0.25
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.66 0.61 0.20 }
+      }
+      geometry Box { size 1.2 18 0.5 }
+    }
+  ]
+  name "wheat_row_4"
+}
+
+Solid {
+  translation 4 5 0.25
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.70 0.65 0.25 }
+      }
+      geometry Box { size 1.2 18 0.5 }
+    }
+  ]
+  name "wheat_row_5"
+}
+
+Solid {
+  translation 8 5 0.25
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.68 0.63 0.22 }
+      }
+      geometry Box { size 1.2 18 0.5 }
+    }
+  ]
+  name "wheat_row_6"
+}
+
+Solid {
+  translation 12 5 0.25
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.72 0.67 0.28 }
+      }
+      geometry Box { size 1.2 18 0.5 }
+    }
+  ]
+  name "wheat_row_7"
+}
+
+# Infested zone markers (red/brown patches — pest damage visible)
+Solid {
+  translation -6 8 0.55
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.75 0.35 0.15
+          emissiveColor 0.2 0.08 0.02
+        }
+      }
+      geometry Cylinder { height 0.08 radius 1.5 }
+    }
+  ]
+  name "pest_zone_1"
+}
+
+Solid {
+  translation 6 2 0.55
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.80 0.30 0.10
+          emissiveColor 0.25 0.08 0.02
+        }
+      }
+      geometry Cylinder { height 0.08 radius 1.8 }
+    }
+  ]
+  name "pest_zone_2"
+}
+
+Solid {
+  translation 0 12 0.55
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.70 0.32 0.12
+          emissiveColor 0.18 0.06 0.02
+        }
+      }
+      geometry Cylinder { height 0.08 radius 1.2 }
+    }
+  ]
+  name "pest_zone_3"
+}
+
+# ═══════════════════════════════════════════════════════
+#  CROP FIELD 2: Vegetable garden (green rows)
+# ═══════════════════════════════════════════════════════
+
+Solid {
+  translation -25 -15 0.01
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.30 0.22 0.10 }
+      }
+      geometry Box { size 15 12 0.04 }
+    }
+  ]
+  name "veggie_field_bed"
+}
+
+Solid {
+  translation -28 -15 0.3
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.25 0.55 0.18 }
+      }
+      geometry Box { size 1.0 10 0.6 }
+    }
+  ]
+  name "veggie_row_1"
+}
+
+Solid {
+  translation -25 -15 0.3
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.28 0.58 0.20 }
+      }
+      geometry Box { size 1.0 10 0.6 }
+    }
+  ]
+  name "veggie_row_2"
+}
+
+Solid {
+  translation -22 -15 0.3
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.22 0.52 0.16 }
+      }
+      geometry Box { size 1.0 10 0.6 }
+    }
+  ]
+  name "veggie_row_3"
+}
+
+# Veggie pest zone
+Solid {
+  translation -25 -13 0.65
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.75 0.35 0.15
+          emissiveColor 0.2 0.08 0.02
+        }
+      }
+      geometry Cylinder { height 0.08 radius 1.3 }
+    }
+  ]
+  name "pest_zone_4"
+}
+
+# ═══════════════════════════════════════════════════════
+#  CROP FIELD 3: Orchard (tree grid)
+# ═══════════════════════════════════════════════════════
+
+Solid {
+  translation 25 -12 0.01
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.38 0.30 0.15 }
+      }
+      geometry Box { size 18 14 0.04 }
+    }
+  ]
+  name "orchard_bed"
+}
+
+# Orchard trees (3x3 grid)
+Solid {
+  translation 20 -8 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.38 0.25 0.12 }
+      }
+      geometry Cylinder { height 2.0 radius 0.15 }
+    }
+  ]
+  name "orchard_trunk_1"
+  boundingObject Cylinder { height 2.0 radius 0.15 }
+}
+Solid {
+  translation 20 -8 2.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.22 0.50 0.18 }
+      }
+      geometry Sphere { radius 1.5 }
+    }
+  ]
+  name "orchard_canopy_1"
+}
+
+Solid {
+  translation 25 -8 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.38 0.25 0.12 }
+      }
+      geometry Cylinder { height 2.0 radius 0.15 }
+    }
+  ]
+  name "orchard_trunk_2"
+  boundingObject Cylinder { height 2.0 radius 0.15 }
+}
+Solid {
+  translation 25 -8 2.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.25 0.55 0.20 }
+      }
+      geometry Sphere { radius 1.4 }
+    }
+  ]
+  name "orchard_canopy_2"
+}
+
+Solid {
+  translation 30 -8 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.38 0.25 0.12 }
+      }
+      geometry Cylinder { height 2.0 radius 0.15 }
+    }
+  ]
+  name "orchard_trunk_3"
+  boundingObject Cylinder { height 2.0 radius 0.15 }
+}
+Solid {
+  translation 30 -8 2.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.20 0.48 0.16 }
+      }
+      geometry Sphere { radius 1.3 }
+    }
+  ]
+  name "orchard_canopy_3"
+}
+
+Solid {
+  translation 20 -14 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.38 0.25 0.12 }
+      }
+      geometry Cylinder { height 2.0 radius 0.15 }
+    }
+  ]
+  name "orchard_trunk_4"
+  boundingObject Cylinder { height 2.0 radius 0.15 }
+}
+Solid {
+  translation 20 -14 2.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.24 0.52 0.19 }
+      }
+      geometry Sphere { radius 1.5 }
+    }
+  ]
+  name "orchard_canopy_4"
+}
+
+Solid {
+  translation 25 -14 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.38 0.25 0.12 }
+      }
+      geometry Cylinder { height 2.0 radius 0.15 }
+    }
+  ]
+  name "orchard_trunk_5"
+  boundingObject Cylinder { height 2.0 radius 0.15 }
+}
+Solid {
+  translation 25 -14 2.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.22 0.50 0.18 }
+      }
+      geometry Sphere { radius 1.4 }
+    }
+  ]
+  name "orchard_canopy_5"
+}
+
+Solid {
+  translation 30 -14 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.38 0.25 0.12 }
+      }
+      geometry Cylinder { height 2.0 radius 0.15 }
+    }
+  ]
+  name "orchard_trunk_6"
+  boundingObject Cylinder { height 2.0 radius 0.15 }
+}
+Solid {
+  translation 30 -14 2.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.28 0.56 0.22 }
+      }
+      geometry Sphere { radius 1.3 }
+    }
+  ]
+  name "orchard_canopy_6"
+}
+
+# Orchard pest zone
+Solid {
+  translation 25 -11 0.55
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.80 0.30 0.10
+          emissiveColor 0.25 0.08 0.02
+        }
+      }
+      geometry Cylinder { height 0.08 radius 2.0 }
+    }
+  ]
+  name "pest_zone_5"
+}
+
+# ═══════════════════════════════════════════════════════
+#  FARMHOUSE & BARN
+# ═══════════════════════════════════════════════════════
+
+# Farmhouse
+Solid {
+  translation -30 15 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.85 0.82 0.75 }
+      }
+      geometry Box { size 6 5 3.0 }
+    }
+  ]
+  name "farmhouse_body"
+  boundingObject Box { size 6 5 3.0 }
+}
+
+Solid {
+  translation -30 15 3.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.55 0.25 0.15 }
+      }
+      geometry Box { size 6.5 5.5 0.4 }
+    }
+  ]
+  name "farmhouse_roof"
+  boundingObject Box { size 6.5 5.5 0.4 }
+}
+
+# Barn (red)
+Solid {
+  translation -30 25 2.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.70 0.18 0.12 }
+      }
+      geometry Box { size 8 6 5.0 }
+    }
+  ]
+  name "barn_body"
+  boundingObject Box { size 8 6 5.0 }
+}
+
+Solid {
+  translation -30 25 5.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.35 0.10 0.05 }
+      }
+      geometry Box { size 8.5 6.5 0.4 }
+    }
+  ]
+  name "barn_roof"
+  boundingObject Box { size 8.5 6.5 0.4 }
+}
+
+# Barn door (lighter)
+Solid {
+  translation -30 21.9 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.60 0.40 0.20 }
+      }
+      geometry Box { size 3.0 0.1 3.0 }
+    }
+  ]
+  name "barn_door"
+}
+
+# ═══════════════════════════════════════════════════════
+#  WATER TANK & IRRIGATION
+# ═══════════════════════════════════════════════════════
+
+# Water tank (blue cylinder)
+Solid {
+  translation -20 20 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.25 0.45 0.70 specularColor 0.5 0.5 0.5 }
+      }
+      geometry Cylinder { height 3.0 radius 1.5 }
+    }
+  ]
+  name "water_tank"
+  boundingObject Cylinder { height 3.0 radius 1.5 }
+}
+
+# Irrigation channel
+Solid {
+  translation 0 -5 0.05
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.25 0.40 0.50
+          transparency 0.3
+        }
+      }
+      geometry Box { size 60 1.5 0.12 }
+    }
+  ]
+  name "irrigation_channel"
+}
+
+# ═══════════════════════════════════════════════════════
+#  FENCES
+# ═══════════════════════════════════════════════════════
+
+# Fence around wheat field (north)
+Solid {
+  translation 0 15.5 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.50 0.35 0.18 }
+      }
+      geometry Box { size 32 0.1 0.8 }
+    }
+  ]
+  name "fence_north"
+}
+
+# Fence south
+Solid {
+  translation 0 -5.5 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.50 0.35 0.18 }
+      }
+      geometry Box { size 32 0.1 0.8 }
+    }
+  ]
+  name "fence_south"
+}
+
+# Fence posts
+Solid {
+  translation -15 15.5 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.45 0.30 0.15 }
+      }
+      geometry Cylinder { height 1.0 radius 0.05 }
+    }
+  ]
+  name "fence_post_1"
+}
+
+Solid {
+  translation -5 15.5 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.45 0.30 0.15 }
+      }
+      geometry Cylinder { height 1.0 radius 0.05 }
+    }
+  ]
+  name "fence_post_2"
+}
+
+Solid {
+  translation 5 15.5 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.45 0.30 0.15 }
+      }
+      geometry Cylinder { height 1.0 radius 0.05 }
+    }
+  ]
+  name "fence_post_3"
+}
+
+Solid {
+  translation 15 15.5 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.45 0.30 0.15 }
+      }
+      geometry Cylinder { height 1.0 radius 0.05 }
+    }
+  ]
+  name "fence_post_4"
+}
+
+# ═══════════════════════════════════════════════════════
+#  FARM EQUIPMENT (obstacles)
+# ═══════════════════════════════════════════════════════
+
+# Tractor
+Solid {
+  translation 15 20 0.6
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.15 0.55 0.20 }
+      }
+      geometry Box { size 2.5 1.5 1.2 }
+    }
+  ]
+  name "tractor_body"
+  boundingObject Box { size 2.5 1.5 1.2 }
+}
+
+Solid {
+  translation 15.8 20 1.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.15 0.55 0.20 }
+      }
+      geometry Box { size 1.0 1.2 0.8 }
+    }
+  ]
+  name "tractor_cab"
+}
+
+# Hay bales
+Solid {
+  translation 20 22 0.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.78 0.70 0.35 }
+      }
+      geometry Cylinder { height 1.0 radius 0.7 }
+    }
+  ]
+  name "hay_bale_1"
+}
+
+Solid {
+  translation 22 22 0.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.75 0.68 0.32 }
+      }
+      geometry Cylinder { height 1.0 radius 0.7 }
+    }
+  ]
+  name "hay_bale_2"
+}
+
+Solid {
+  translation 21 22 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.80 0.72 0.38 }
+      }
+      geometry Cylinder { height 1.0 radius 0.7 }
+    }
+  ]
+  name "hay_bale_3"
+}
+
+# ═══════════════════════════════════════════════════════
+#  WIND TURBINE (obstacle + scenery)
+# ═══════════════════════════════════════════════════════
+
+Solid {
+  translation 30 20 6.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.90 0.90 0.88 }
+      }
+      geometry Cylinder { height 12.0 radius 0.35 }
+    }
+  ]
+  name "wind_turbine_tower"
+  boundingObject Cylinder { height 12.0 radius 0.35 }
+}
+
+# Turbine nacelle
+Solid {
+  translation 30 20 12.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.88 0.88 0.86 }
+      }
+      geometry Box { size 1.5 0.6 0.6 }
+    }
+  ]
+  name "wind_turbine_nacelle"
+}
+
+# Turbine blade (simplified as thin box)
+Solid {
+  translation 30 20 12.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.92 0.92 0.90 }
+      }
+      geometry Box { size 0.08 8.0 0.3 }
+    }
+  ]
+  name "wind_turbine_blade"
+}
+
+# ═══════════════════════════════════════════════════════
+#  DRONE LAUNCH PAD (near farmhouse)
+# ═══════════════════════════════════════════════════════
+
+Solid {
+  translation -25 8 0.08
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.32 0.32 0.35 specularColor 0.4 0.4 0.4 }
+      }
+      geometry Cylinder { height 0.15 radius 1.5 }
+    }
+  ]
+  name "spray_launch_pad"
+}
+
+# "H" marker
+Solid {
+  translation -25 8 0.17
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.95 0.95 0.0 emissiveColor 0.3 0.3 0.0 }
+      }
+      geometry Box { size 0.7 0.12 0.02 }
+    }
+  ]
+  name "spray_H_bar"
+}
+
+Solid {
+  translation -25.35 8 0.17
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.95 0.95 0.0 emissiveColor 0.3 0.3 0.0 }
+      }
+      geometry Box { size 0.12 0.7 0.02 }
+    }
+  ]
+  name "spray_H_left"
+}
+
+Solid {
+  translation -24.65 8 0.17
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.95 0.95 0.0 emissiveColor 0.3 0.3 0.0 }
+      }
+      geometry Box { size 0.12 0.7 0.02 }
+    }
+  ]
+  name "spray_H_right"
+}
+
+# ═══════════════════════════════════════════════════════
+#  FARM ATMOSPHERE PROPS
+# ═══════════════════════════════════════════════════════
+
+# Large oak tree 1
+Solid {
+  translation 15 20 0
+  children [
+    # Trunk
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.4 0.25 0.1 }
+      }
+      geometry Cylinder { radius 0.35 height 5.0 }
+    }
+    # Canopy
+    Transform {
+      translation 0 0 3.5
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.2 0.45 0.15 }
+          }
+          geometry Sphere { radius 3.0 }
+        }
+      ]
+    }
+  ]
+  name "oak_tree_1"
+}
+
+# Large oak tree 2
+Solid {
+  translation -15 25 0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.38 0.23 0.1 }
+      }
+      geometry Cylinder { radius 0.3 height 4.5 }
+    }
+    Transform {
+      translation 0 0 3.2
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.18 0.42 0.13 }
+          }
+          geometry Sphere { radius 2.8 }
+        }
+      ]
+    }
+  ]
+  name "oak_tree_2"
+}
+
+# Water trough
+Solid {
+  translation 20 -10 0.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.4 0.42 0.45
+          specularColor 0.2 0.2 0.2
+        }
+      }
+      geometry Box { size 2.5 0.8 0.5 }
+    }
+    # Water inside
+    Transform {
+      translation 0 0 0.05
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 0.2 0.35 0.5
+              transparency 0.3
+            }
+          }
+          geometry Box { size 2.3 0.6 0.35 }
+        }
+      ]
+    }
+  ]
+  name "water_trough"
+}
+
+# Hay bale 1
+Solid {
+  translation 18 15 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.75 0.65 0.3 }
+      }
+      geometry Cylinder { radius 0.6 height 0.8 }
+    }
+  ]
+  name "hay_bale_1"
+}
+
+# Hay bale 2
+Solid {
+  translation 19.5 15 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.72 0.62 0.28 }
+      }
+      geometry Cylinder { radius 0.6 height 0.8 }
+    }
+  ]
+  name "hay_bale_2"
+}
+
+# Hay bale stack
+Solid {
+  translation 18.7 15 1.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.78 0.68 0.32 }
+      }
+      geometry Cylinder { radius 0.6 height 0.8 }
+    }
+  ]
+  name "hay_bale_stack"
+}
+
+# Scarecrow
+Solid {
+  translation -5 -18 0
+  children [
+    # Post
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.4 0.28 0.12 }
+      }
+      geometry Cylinder { radius 0.05 height 2.5 }
+    }
+    # Arms
+    Transform {
+      translation 0 0 0.8
+      rotation 0 0 1 1.57
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.4 0.28 0.12 }
+          }
+          geometry Cylinder { radius 0.04 height 1.8 }
+        }
+      ]
+    }
+    # Head
+    Transform {
+      translation 0 0 1.4
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.7 0.55 0.3 }
+          }
+          geometry Sphere { radius 0.2 }
+        }
+      ]
+    }
+    # Hat
+    Transform {
+      translation 0 0 1.65
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.35 0.2 0.08 }
+          }
+          geometry Cylinder { radius 0.25 height 0.15 }
+        }
+      ]
+    }
+  ]
+  name "scarecrow"
+}
+
+# Wheelbarrow
+Solid {
+  translation 22 -5 0.15
+  rotation 0 0 1 0.5
+  children [
+    # Tray
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.4 0.42 0.44 }
+      }
+      geometry Box { size 1.0 0.6 0.3 }
+    }
+    # Wheel
+    Transform {
+      translation 0.55 0 -0.1
+      rotation 1 0 0 1.57
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.15 0.15 0.18 }
+          }
+          geometry Cylinder { radius 0.18 height 0.08 }
+        }
+      ]
+    }
+  ]
+  name "wheelbarrow"
+}
+
+# Compost heap
+Solid {
+  translation -18 -22 0.3
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.3 0.22 0.1 }
+      }
+      geometry Sphere { radius 1.2 }
+    }
+  ]
+  name "compost_heap"
+}
+
+# Fence line along field edge
+Solid {
+  translation 0 -28 0.3
+  children [
+    # Rail
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.45 0.3 0.15 }
+      }
+      geometry Box { size 40 0.08 0.08 }
+    }
+    # Lower rail
+    Transform {
+      translation 0 0 -0.2
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.45 0.3 0.15 }
+          }
+          geometry Box { size 40 0.08 0.08 }
+        }
+      ]
+    }
+  ]
+  name "fence_line"
+}
+
+# Fence posts
+Solid {
+  translation -10 -28 0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.45 0.3 0.15 }
+      }
+      geometry Cylinder { radius 0.06 height 0.8 }
+    }
+  ]
+  name "fence_post_1"
+}
+
+Solid {
+  translation 0 -28 0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.45 0.3 0.15 }
+      }
+      geometry Cylinder { radius 0.06 height 0.8 }
+    }
+  ]
+  name "fence_post_2"
+}
+
+Solid {
+  translation 10 -28 0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.45 0.3 0.15 }
+      }
+      geometry Cylinder { radius 0.06 height 0.8 }
+    }
+  ]
+  name "fence_post_3"
+}
+
+# ═══════════════════════════════════════════════════════
+#  PESTICIDE SPRAY DRONE
+# ═══════════════════════════════════════════════════════
+Robot {
+  supervisor TRUE
+  translation -25 8 2.0
+  rotation 0 0 1 0
+  name "PesticideDrone"
+  controller "pesticide_drone"
+  children [
+    GPS {
+      name "gps"
+    }
+    Compass {
+      name "compass"
+    }
+    Camera {
+      translation 0 0 -0.18
+      rotation 1 0 0 1.5708
+      name "camera"
+      fieldOfView 1.4
+      width 400
+      height 300
+    }
+    DistanceSensor {
+      translation 0.30 0 0
+      rotation 0 0 1 0
+      name "ps0"
+      lookupTable [0 0 0, 1000 10 0]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0.21 0.21 0
+      rotation 0 0 1 0.785
+      name "ps1"
+      lookupTable [0 0 0, 1000 10 0]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0 0.30 0
+      rotation 0 0 1 1.5708
+      name "ps2"
+      lookupTable [0 0 0, 1000 10 0]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.21 0.21 0
+      rotation 0 0 1 2.356
+      name "ps3"
+      lookupTable [0 0 0, 1000 10 0]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.30 0 0
+      rotation 0 0 1 3.14159
+      name "ps4"
+      lookupTable [0 0 0, 1000 10 0]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.21 -0.21 0
+      rotation 0 0 1 -2.356
+      name "ps5"
+      lookupTable [0 0 0, 1000 10 0]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0 -0.30 0
+      rotation 0 0 1 -1.5708
+      name "ps6"
+      lookupTable [0 0 0, 1000 10 0]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0.21 -0.21 0
+      rotation 0 0 1 -0.785
+      name "ps7"
+      lookupTable [0 0 0, 1000 10 0]
+      type "infra-red"
+    }
+
+    # ── Drone body (agricultural green/black) ──
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.10 0.10 0.12
+          specularColor 0.5 0.5 0.5
+        }
+      }
+      geometry Box { size 0.30 0.30 0.10 }
+    }
+
+    # Top plate (green accent)
+    Transform {
+      translation 0 0 0.07
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 0.15 0.55 0.20
+              specularColor 0.4 0.4 0.4
+            }
+          }
+          geometry Cylinder { height 0.04 radius 0.16 }
+        }
+      ]
+    }
+
+    # ── 6 Arms (hexacopter for heavy spray payload) ──
+    # Arm 1 (front)
+    Transform {
+      translation 0.25 0 0
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.12 0.45 0.15 }
+          }
+          geometry Box { size 0.28 0.04 0.03 }
+        }
+      ]
+    }
+    # Arm 2 (front-right)
+    Transform {
+      translation 0.125 -0.22 0
+      rotation 0 0 1 -1.047
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.12 0.45 0.15 }
+          }
+          geometry Box { size 0.28 0.04 0.03 }
+        }
+      ]
+    }
+    # Arm 3 (rear-right)
+    Transform {
+      translation -0.125 -0.22 0
+      rotation 0 0 1 -2.094
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.12 0.45 0.15 }
+          }
+          geometry Box { size 0.28 0.04 0.03 }
+        }
+      ]
+    }
+    # Arm 4 (rear)
+    Transform {
+      translation -0.25 0 0
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.12 0.45 0.15 }
+          }
+          geometry Box { size 0.28 0.04 0.03 }
+        }
+      ]
+    }
+    # Arm 5 (rear-left)
+    Transform {
+      translation -0.125 0.22 0
+      rotation 0 0 1 2.094
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.12 0.45 0.15 }
+          }
+          geometry Box { size 0.28 0.04 0.03 }
+        }
+      ]
+    }
+    # Arm 6 (front-left)
+    Transform {
+      translation 0.125 0.22 0
+      rotation 0 0 1 1.047
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.12 0.45 0.15 }
+          }
+          geometry Box { size 0.28 0.04 0.03 }
+        }
+      ]
+    }
+
+    # ── 6 Motors ──
+    Transform {
+      translation 0.38 0 0.02
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.22 0.22 0.25 specularColor 0.6 0.6 0.6 }
+          }
+          geometry Cylinder { height 0.06 radius 0.045 }
+        }
+      ]
+    }
+    Transform {
+      translation 0.19 -0.33 0.02
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.22 0.22 0.25 specularColor 0.6 0.6 0.6 }
+          }
+          geometry Cylinder { height 0.06 radius 0.045 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.19 -0.33 0.02
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.22 0.22 0.25 specularColor 0.6 0.6 0.6 }
+          }
+          geometry Cylinder { height 0.06 radius 0.045 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.38 0 0.02
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.22 0.22 0.25 specularColor 0.6 0.6 0.6 }
+          }
+          geometry Cylinder { height 0.06 radius 0.045 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.19 0.33 0.02
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.22 0.22 0.25 specularColor 0.6 0.6 0.6 }
+          }
+          geometry Cylinder { height 0.06 radius 0.045 }
+        }
+      ]
+    }
+    Transform {
+      translation 0.19 0.33 0.02
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.22 0.22 0.25 specularColor 0.6 0.6 0.6 }
+          }
+          geometry Cylinder { height 0.06 radius 0.045 }
+        }
+      ]
+    }
+
+    # ── 6 Rotors (transparent) ──
+    Transform {
+      translation 0.38 0 0.06
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.5 0.5 0.5 transparency 0.7 }
+          }
+          geometry Cylinder { height 0.008 radius 0.14 }
+        }
+      ]
+    }
+    Transform {
+      translation 0.19 -0.33 0.06
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.5 0.5 0.5 transparency 0.7 }
+          }
+          geometry Cylinder { height 0.008 radius 0.14 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.19 -0.33 0.06
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.5 0.5 0.5 transparency 0.7 }
+          }
+          geometry Cylinder { height 0.008 radius 0.14 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.38 0 0.06
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.5 0.5 0.5 transparency 0.7 }
+          }
+          geometry Cylinder { height 0.008 radius 0.14 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.19 0.33 0.06
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.5 0.5 0.5 transparency 0.7 }
+          }
+          geometry Cylinder { height 0.008 radius 0.14 }
+        }
+      ]
+    }
+    Transform {
+      translation 0.19 0.33 0.06
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.5 0.5 0.5 transparency 0.7 }
+          }
+          geometry Cylinder { height 0.008 radius 0.14 }
+        }
+      ]
+    }
+
+    # ── Spray tank (underneath, white/blue) ──
+    Transform {
+      translation 0 0 -0.12
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 0.85 0.85 0.82
+              specularColor 0.5 0.5 0.5
+            }
+          }
+          geometry Box { size 0.22 0.22 0.12 }
+        }
+      ]
+    }
+
+    # Spray nozzle bar (wide, under tank)
+    Transform {
+      translation 0 0 -0.20
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.30 0.30 0.32 }
+          }
+          geometry Box { size 0.50 0.03 0.02 }
+        }
+      ]
+    }
+
+    # Nozzle tips (small spheres)
+    Transform {
+      translation -0.20 0 -0.22
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 0.15 0.60 0.20
+              emissiveColor 0.05 0.2 0.05
+            }
+          }
+          geometry Sphere { radius 0.02 }
+        }
+      ]
+    }
+    Transform {
+      translation 0 0 -0.22
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 0.15 0.60 0.20
+              emissiveColor 0.05 0.2 0.05
+            }
+          }
+          geometry Sphere { radius 0.02 }
+        }
+      ]
+    }
+    Transform {
+      translation 0.20 0 -0.22
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 0.15 0.60 0.20
+              emissiveColor 0.05 0.2 0.05
+            }
+          }
+          geometry Sphere { radius 0.02 }
+        }
+      ]
+    }
+
+    # Landing gear (wide stance for stability)
+    Transform {
+      translation 0 -0.14 -0.18
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.25 0.25 0.28 }
+          }
+          geometry Box { size 0.45 0.03 0.025 }
+        }
+      ]
+    }
+    Transform {
+      translation 0 0.14 -0.18
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.25 0.25 0.28 }
+          }
+          geometry Box { size 0.45 0.03 0.025 }
+        }
+      ]
+    }
+    # Struts
+    Transform {
+      translation 0.10 -0.14 -0.10
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.25 0.25 0.28 }
+          }
+          geometry Box { size 0.02 0.02 0.16 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.10 -0.14 -0.10
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.25 0.25 0.28 }
+          }
+          geometry Box { size 0.02 0.02 0.16 }
+        }
+      ]
+    }
+    Transform {
+      translation 0.10 0.14 -0.10
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.25 0.25 0.28 }
+          }
+          geometry Box { size 0.02 0.02 0.16 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.10 0.14 -0.10
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.25 0.25 0.28 }
+          }
+          geometry Box { size 0.02 0.02 0.16 }
+        }
+      ]
+    }
+
+    # Nav LEDs
+    Transform {
+      translation 0.16 0 0.04
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.1 0.95 0.1 emissiveColor 0.05 0.6 0.05 }
+          }
+          geometry Sphere { radius 0.015 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.16 0 0.04
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.95 0.1 0.1 emissiveColor 0.6 0.05 0.05 }
+          }
+          geometry Sphere { radius 0.015 }
+        }
+      ]
+    }
+
+    # Status ring (green for ag mode)
+    Transform {
+      translation 0 0 0.10
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 0.15 0.85 0.25
+              emissiveColor 0.08 0.45 0.12
+            }
+          }
+          geometry Cylinder { height 0.01 radius 0.09 }
+        }
+      ]
+    }
+  ]
+  boundingObject Box { size 0.80 0.70 0.18 }
+}

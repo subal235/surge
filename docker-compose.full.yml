@@ -1,0 +1,96 @@
+# Complete Surge Platform - All Services
+# Run with: docker-compose -f docker-compose.full.yml up
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: surge_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: surge
+      POSTGRES_PASSWORD: surge_password
+      POSTGRES_DB: surge_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U surge"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - surge_network
+
+  # Redis
+  redis:
+    image: redis:7-alpine
+    container_name: surge_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - surge_network
+
+  # FastAPI Backend
+  backend:
+    build: ./backend
+    container_name: surge_backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://surge:surge_password@postgres:5432/surge_db
+      - REDIS_URL=redis://redis:6379/0
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ALLOWED_ORIGINS=*
+      - DEBUG=true
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - HOST_SIMULATION_PATH=${PWD}/simulation
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./backend/app:/app/app
+      - ./simulation:/simulation  # Simulation files for Webots (read-write for controller updates)
+      - /var/run/docker.sock:/var/run/docker.sock  # Docker control
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - surge_network
+
+  # Robot Simulation
+  # Note: Start this manually with a specific RUN_ID
+  # docker-compose -f docker-compose.full.yml run robot python robot/agent.py YOUR_RUN_ID
+  robot:
+    build: ./simulation
+    container_name: surge_robot
+    environment:
+      - BACKEND_URL=ws://backend:8000
+      - BACKEND_API_URL=http://backend:8000
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ROBOT_ID=robot_001
+    depends_on:
+      - backend
+    networks:
+      - surge_network
+    # No default command - you'll run this manually with the RUN_ID
+    profiles:
+      - manual  # This prevents it from auto-starting
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  surge_network:
+    driver: bridge

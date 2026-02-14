@@ -1,0 +1,1769 @@
+#VRML_SIM R2025a utf8
+
+WorldInfo {
+  title "SURGE Food Delivery Drone - Urban Last-Mile"
+  basicTimeStep 32
+  contactProperties [
+    ContactProperties {
+      coulombFriction [0.5]
+    }
+  ]
+}
+
+Viewpoint {
+  position 5 -35 30
+  orientation 0.82 0.38 0.42 -0.95
+  follow "FoodDeliveryDrone"
+  followSmoothness 0.15
+}
+
+Background {
+  skyColor [0.55 0.70 0.95]
+  luminosity 1.0
+}
+
+DirectionalLight {
+  direction 0.4 0.6 -1
+  intensity 1.0
+  castShadows TRUE
+  color 1.0 0.98 0.92
+}
+
+DirectionalLight {
+  direction -0.5 -0.3 -0.7
+  intensity 0.5
+  castShadows FALSE
+}
+
+# Streetlamp lights
+PointLight {
+  attenuation 0 0 0.05
+  intensity 2.0
+  location -8 -5 5.5
+  color 1.0 0.92 0.7
+}
+
+PointLight {
+  attenuation 0 0 0.05
+  intensity 2.0
+  location 8 -5 5.5
+  color 1.0 0.92 0.7
+}
+
+PointLight {
+  attenuation 0 0 0.05
+  intensity 2.0
+  location -8 5 5.5
+  color 1.0 0.92 0.7
+}
+
+PointLight {
+  attenuation 0 0 0.06
+  intensity 1.5
+  location 10 10 3.5
+  color 1.0 0.85 0.6
+}
+
+# ═══════════════════════════════════════════════════════
+#  GROUND / ROADS
+# ═══════════════════════════════════════════════════════
+
+# Grass base
+Solid {
+  translation 0 0 -0.1
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.35 0.55 0.25 }
+      }
+      geometry Box { size 70 60 0.2 }
+    }
+  ]
+  name "grass_ground"
+}
+
+# Main road (East-West)
+Solid {
+  translation 0 0 0.01
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.25 0.25 0.28 }
+      }
+      geometry Box { size 70 6 0.04 }
+    }
+  ]
+  name "road_main_ew"
+}
+
+# Road center line (yellow dashed - main)
+Solid {
+  translation -10 0 0.04
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.95 0.80 0.15 }
+      }
+      geometry Box { size 4 0.12 0.01 }
+    }
+  ]
+  name "road_center_1"
+}
+
+Solid {
+  translation 0 0 0.04
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.95 0.80 0.15 }
+      }
+      geometry Box { size 4 0.12 0.01 }
+    }
+  ]
+  name "road_center_2"
+}
+
+Solid {
+  translation 10 0 0.04
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.95 0.80 0.15 }
+      }
+      geometry Box { size 4 0.12 0.01 }
+    }
+  ]
+  name "road_center_3"
+}
+
+# Cross road (North-South)
+Solid {
+  translation 0 0 0.01
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.25 0.25 0.28 }
+      }
+      geometry Box { size 6 60 0.04 }
+    }
+  ]
+  name "road_cross_ns"
+}
+
+# Side road
+Solid {
+  translation -18 12 0.01
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.28 0.28 0.30 }
+      }
+      geometry Box { size 20 4.5 0.04 }
+    }
+  ]
+  name "road_side_1"
+}
+
+# Sidewalks along main road
+Solid {
+  translation 0 3.5 0.05
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.72 0.72 0.70 }
+      }
+      geometry Box { size 70 1.0 0.1 }
+    }
+  ]
+  name "sidewalk_north"
+}
+
+Solid {
+  translation 0 -3.5 0.05
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.72 0.72 0.70 }
+      }
+      geometry Box { size 70 1.0 0.1 }
+    }
+  ]
+  name "sidewalk_south"
+}
+
+# Crosswalk stripes
+Solid {
+  translation -0.8 3.0 0.05
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.95 0.95 0.95 }
+      }
+      geometry Box { size 0.5 6.0 0.01 }
+    }
+  ]
+  name "crosswalk_1"
+}
+
+Solid {
+  translation 0.8 3.0 0.05
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.95 0.95 0.95 }
+      }
+      geometry Box { size 0.5 6.0 0.01 }
+    }
+  ]
+  name "crosswalk_2"
+}
+
+# ═══════════════════════════════════════════════════════
+#  RESTAURANT / PICKUP ZONE
+# ═══════════════════════════════════════════════════════
+
+# Restaurant building
+Solid {
+  translation -22 8 2.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.85 0.40 0.15 specularColor 0.3 0.3 0.3 }
+      }
+      geometry Box { size 7 6 5.0 }
+    }
+  ]
+  name "restaurant_body"
+  boundingObject Box { size 7 6 5.0 }
+}
+
+# Restaurant roof
+Solid {
+  translation -22 8 5.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.35 0.18 0.08 }
+      }
+      geometry Box { size 7.4 6.4 0.35 }
+    }
+  ]
+  name "restaurant_roof"
+  boundingObject Box { size 7.4 6.4 0.35 }
+}
+
+# Restaurant sign
+Solid {
+  translation -22 4.8 3.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.95 0.85 0.2
+          emissiveColor 0.5 0.45 0.1
+        }
+      }
+      geometry Box { size 3.5 0.15 1.0 }
+    }
+  ]
+  name "restaurant_sign"
+}
+
+# Pickup pad on restaurant roof (green marked)
+Solid {
+  translation -22 8 5.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.1 0.85 0.2
+          emissiveColor 0.05 0.4 0.1
+        }
+      }
+      geometry Cylinder { height 0.08 radius 1.0 }
+    }
+  ]
+  name "pickup_pad"
+}
+
+# Pickup pad "P" marker
+Solid {
+  translation -22 8 5.56
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.95 0.95 0.95
+          emissiveColor 0.2 0.2 0.2
+        }
+      }
+      geometry Box { size 0.6 0.1 0.02 }
+    }
+  ]
+  name "pickup_marker_h"
+}
+
+Solid {
+  translation -22.3 8 5.56
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.95 0.95 0.95
+          emissiveColor 0.2 0.2 0.2
+        }
+      }
+      geometry Box { size 0.1 0.8 0.02 }
+    }
+  ]
+  name "pickup_marker_v"
+}
+
+Solid {
+  translation -22 8.3 5.56
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.95 0.95 0.95
+          emissiveColor 0.2 0.2 0.2
+        }
+      }
+      geometry Box { size 0.6 0.1 0.02 }
+    }
+  ]
+  name "pickup_marker_t"
+}
+
+# ═══════════════════════════════════════════════════════
+#  DELIVERY DESTINATION HOUSES
+# ═══════════════════════════════════════════════════════
+
+# --- House 1: Blue suburban ---
+Solid {
+  translation 15 10 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.55 0.65 0.80 }
+      }
+      geometry Box { size 5 4 3.0 }
+    }
+  ]
+  name "house_1_body"
+  boundingObject Box { size 5 4 3.0 }
+}
+
+Solid {
+  translation 15 10 3.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.45 0.25 0.20 }
+      }
+      geometry Box { size 5.4 4.4 0.35 }
+    }
+  ]
+  name "house_1_roof"
+  boundingObject Box { size 5.4 4.4 0.35 }
+}
+
+# House 1 delivery pad (orange circle on lawn)
+Solid {
+  translation 15 7 0.05
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.95 0.55 0.1
+          emissiveColor 0.3 0.18 0.03
+        }
+      }
+      geometry Cylinder { height 0.06 radius 0.7 }
+    }
+  ]
+  name "delivery_pad_1"
+}
+
+# House 1 door
+Solid {
+  translation 15 7.9 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.50 0.30 0.15 }
+      }
+      geometry Box { size 0.8 0.1 2.0 }
+    }
+  ]
+  name "house_1_door"
+}
+
+# --- House 2: Cream colored ---
+Solid {
+  translation 20 -10 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.90 0.85 0.72 }
+      }
+      geometry Box { size 5 4.5 3.0 }
+    }
+  ]
+  name "house_2_body"
+  boundingObject Box { size 5 4.5 3.0 }
+}
+
+Solid {
+  translation 20 -10 3.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.30 0.32 0.35 }
+      }
+      geometry Box { size 5.4 4.8 0.35 }
+    }
+  ]
+  name "house_2_roof"
+  boundingObject Box { size 5.4 4.8 0.35 }
+}
+
+# House 2 delivery pad
+Solid {
+  translation 20 -7 0.05
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.95 0.55 0.1
+          emissiveColor 0.3 0.18 0.03
+        }
+      }
+      geometry Cylinder { height 0.06 radius 0.7 }
+    }
+  ]
+  name "delivery_pad_2"
+}
+
+# --- House 3: Modern white ---
+Solid {
+  translation -8 -12 2.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.92 0.92 0.90 specularColor 0.4 0.4 0.4 }
+      }
+      geometry Box { size 6 5 4.0 }
+    }
+  ]
+  name "house_3_body"
+  boundingObject Box { size 6 5 4.0 }
+}
+
+Solid {
+  translation -8 -12 4.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.35 0.35 0.38 }
+      }
+      geometry Box { size 6.3 5.3 0.35 }
+    }
+  ]
+  name "house_3_roof"
+  boundingObject Box { size 6.3 5.3 0.35 }
+}
+
+# House 3 delivery pad
+Solid {
+  translation -8 -9 0.05
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.95 0.55 0.1
+          emissiveColor 0.3 0.18 0.03
+        }
+      }
+      geometry Cylinder { height 0.06 radius 0.7 }
+    }
+  ]
+  name "delivery_pad_3"
+}
+
+# --- House 4: Apartment building ---
+Solid {
+  translation 8 18 3.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.70 0.65 0.60 }
+      }
+      geometry Box { size 8 5 7.0 }
+    }
+  ]
+  name "apartment_body"
+  boundingObject Box { size 8 5 7.0 }
+}
+
+Solid {
+  translation 8 18 7.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.40 0.40 0.42 }
+      }
+      geometry Box { size 8.3 5.3 0.35 }
+    }
+  ]
+  name "apartment_roof"
+  boundingObject Box { size 8.3 5.3 0.35 }
+}
+
+# Apartment rooftop delivery pad
+Solid {
+  translation 8 18 7.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.95 0.55 0.1
+          emissiveColor 0.3 0.18 0.03
+        }
+      }
+      geometry Cylinder { height 0.06 radius 0.8 }
+    }
+  ]
+  name "delivery_pad_4"
+}
+
+# ═══════════════════════════════════════════════════════
+#  COMMERCIAL BUILDINGS & OBSTACLES
+# ═══════════════════════════════════════════════════════
+
+# Office tower 1
+Solid {
+  translation -5 15 5.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.50 0.55 0.65 specularColor 0.6 0.6 0.6 }
+      }
+      geometry Box { size 5 4 10.0 }
+    }
+  ]
+  name "office_tower_1"
+  boundingObject Box { size 5 4 10.0 }
+}
+
+# Office tower 1 windows (glass strips)
+Solid {
+  translation -5 12.9 5.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.6 0.75 0.85
+          specularColor 0.9 0.9 0.9
+          transparency 0.3
+        }
+      }
+      geometry Box { size 4.5 0.05 8.0 }
+    }
+  ]
+  name "office_1_windows"
+}
+
+# Office tower 2 (shorter)
+Solid {
+  translation 18 15 3.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.58 0.52 0.48 }
+      }
+      geometry Box { size 4.5 4 6.0 }
+    }
+  ]
+  name "office_tower_2"
+  boundingObject Box { size 4.5 4 6.0 }
+}
+
+# Shopping mall
+Solid {
+  translation -15 -8 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.82 0.80 0.75 specularColor 0.3 0.3 0.3 }
+      }
+      geometry Box { size 8 6 3.0 }
+    }
+  ]
+  name "shopping_mall"
+  boundingObject Box { size 8 6 3.0 }
+}
+
+# Mall sign
+Solid {
+  translation -15 -5.0 2.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.2 0.6 0.9
+          emissiveColor 0.1 0.3 0.45
+        }
+      }
+      geometry Box { size 4.0 0.12 0.8 }
+    }
+  ]
+  name "mall_sign"
+}
+
+# ═══════════════════════════════════════════════════════
+#  TREES (Green cylinders + sphere canopies)
+# ═══════════════════════════════════════════════════════
+
+# Tree row along main road
+Solid {
+  translation -12 5 1.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.35 0.25 0.12 }
+      }
+      geometry Cylinder { height 2.4 radius 0.12 }
+    }
+  ]
+  name "tree_trunk_1"
+  boundingObject Cylinder { height 2.4 radius 0.12 }
+}
+
+Solid {
+  translation -12 5 3.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.20 0.55 0.18 }
+      }
+      geometry Sphere { radius 1.2 }
+    }
+  ]
+  name "tree_canopy_1"
+}
+
+Solid {
+  translation -6 5 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.38 0.28 0.14 }
+      }
+      geometry Cylinder { height 2.0 radius 0.1 }
+    }
+  ]
+  name "tree_trunk_2"
+  boundingObject Cylinder { height 2.0 radius 0.1 }
+}
+
+Solid {
+  translation -6 5 2.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.25 0.60 0.22 }
+      }
+      geometry Sphere { radius 1.0 }
+    }
+  ]
+  name "tree_canopy_2"
+}
+
+Solid {
+  translation 6 5 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.35 0.25 0.12 }
+      }
+      geometry Cylinder { height 3.0 radius 0.15 }
+    }
+  ]
+  name "tree_trunk_3"
+  boundingObject Cylinder { height 3.0 radius 0.15 }
+}
+
+Solid {
+  translation 6 5 3.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.18 0.50 0.15 }
+      }
+      geometry Sphere { radius 1.3 }
+    }
+  ]
+  name "tree_canopy_3"
+}
+
+Solid {
+  translation 24 5 1.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.35 0.25 0.12 }
+      }
+      geometry Cylinder { height 2.4 radius 0.12 }
+    }
+  ]
+  name "tree_trunk_4"
+  boundingObject Cylinder { height 2.4 radius 0.12 }
+}
+
+Solid {
+  translation 24 5 3.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.22 0.52 0.20 }
+      }
+      geometry Sphere { radius 1.1 }
+    }
+  ]
+  name "tree_canopy_4"
+}
+
+# Park trees (cluster near houses)
+Solid {
+  translation 12 -4 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.35 0.25 0.12 }
+      }
+      geometry Cylinder { height 2.0 radius 0.1 }
+    }
+  ]
+  name "park_tree_trunk_1"
+  boundingObject Cylinder { height 2.0 radius 0.1 }
+}
+
+Solid {
+  translation 12 -4 2.6
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.28 0.62 0.25 }
+      }
+      geometry Sphere { radius 1.2 }
+    }
+  ]
+  name "park_tree_canopy_1"
+}
+
+Solid {
+  translation 10 -6 0.8
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.35 0.25 0.12 }
+      }
+      geometry Cylinder { height 1.6 radius 0.08 }
+    }
+  ]
+  name "park_tree_trunk_2"
+}
+
+Solid {
+  translation 10 -6 2.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.30 0.58 0.28 }
+      }
+      geometry Sphere { radius 0.9 }
+    }
+  ]
+  name "park_tree_canopy_2"
+}
+
+# ═══════════════════════════════════════════════════════
+#  STREET FURNITURE
+# ═══════════════════════════════════════════════════════
+
+# Street lights
+Solid {
+  translation -8 -3.8 2.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.3 0.3 0.32 }
+      }
+      geometry Cylinder { height 4.0 radius 0.06 }
+    }
+  ]
+  name "street_light_1"
+  boundingObject Cylinder { height 4.0 radius 0.06 }
+}
+
+Solid {
+  translation -8 -3.8 4.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.95 0.90 0.70
+          emissiveColor 0.4 0.38 0.25
+        }
+      }
+      geometry Sphere { radius 0.15 }
+    }
+  ]
+  name "street_light_1_bulb"
+}
+
+Solid {
+  translation 10 3.8 2.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.3 0.3 0.32 }
+      }
+      geometry Cylinder { height 4.0 radius 0.06 }
+    }
+  ]
+  name "street_light_2"
+  boundingObject Cylinder { height 4.0 radius 0.06 }
+}
+
+Solid {
+  translation 10 3.8 4.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.95 0.90 0.70
+          emissiveColor 0.4 0.38 0.25
+        }
+      }
+      geometry Sphere { radius 0.15 }
+    }
+  ]
+  name "street_light_2_bulb"
+}
+
+# Parked cars
+Solid {
+  translation 5 -2.5 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.15 0.15 0.60 }
+      }
+      geometry Box { size 2.0 1.0 0.8 }
+    }
+  ]
+  name "parked_car_1"
+  boundingObject Box { size 2.0 1.0 0.8 }
+}
+
+Solid {
+  translation -3 -2.5 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.75 0.12 0.10 }
+      }
+      geometry Box { size 2.0 1.0 0.8 }
+    }
+  ]
+  name "parked_car_2"
+  boundingObject Box { size 2.0 1.0 0.8 }
+}
+
+Solid {
+  translation 22 2.5 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.90 0.90 0.88 }
+      }
+      geometry Box { size 2.2 1.0 0.8 }
+    }
+  ]
+  name "parked_car_3"
+  boundingObject Box { size 2.2 1.0 0.8 }
+}
+
+# Park bench
+Solid {
+  translation 11 -2 0.3
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.45 0.30 0.15 }
+      }
+      geometry Box { size 1.5 0.4 0.6 }
+    }
+  ]
+  name "park_bench"
+}
+
+# ═══════════════════════════════════════════════════════
+#  CELL TOWER (obstacle)
+# ═══════════════════════════════════════════════════════
+Solid {
+  translation 25 8 5.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.5 0.5 0.52 specularColor 0.6 0.6 0.6 }
+      }
+      geometry Cylinder { height 10.0 radius 0.18 }
+    }
+  ]
+  name "cell_tower"
+  boundingObject Cylinder { height 10.0 radius 0.18 }
+}
+
+# Cell tower antennas
+Solid {
+  translation 25 8 10.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.45 0.45 0.48 }
+      }
+      geometry Box { size 0.15 2.0 0.3 }
+    }
+  ]
+  name "cell_tower_antenna"
+}
+
+# Power lines
+Solid {
+  translation -25 0 5.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.4 0.4 0.42 }
+      }
+      geometry Cylinder { height 10.0 radius 0.15 }
+    }
+  ]
+  name "power_pole_1"
+  boundingObject Cylinder { height 10.0 radius 0.15 }
+}
+
+Solid {
+  translation -25 0 9.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.4 0.4 0.42 }
+      }
+      geometry Box { size 0.12 3.5 0.12 }
+    }
+  ]
+  name "power_pole_1_arm"
+}
+
+# ═══════════════════════════════════════════════════════
+#  DRONE LAUNCH PAD (on ground, start position)
+# ═══════════════════════════════════════════════════════
+Solid {
+  translation -22 3 0.08
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.30 0.30 0.32 specularColor 0.5 0.5 0.5 }
+      }
+      geometry Cylinder { height 0.15 radius 1.2 }
+    }
+  ]
+  name "launch_pad"
+}
+
+# Launch pad "H"
+Solid {
+  translation -22 3 0.17
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.95 0.95 0.0
+          emissiveColor 0.3 0.3 0.0
+        }
+      }
+      geometry Box { size 0.6 0.1 0.02 }
+    }
+  ]
+  name "launch_H_bar"
+}
+
+Solid {
+  translation -22.3 3 0.17
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.95 0.95 0.0
+          emissiveColor 0.3 0.3 0.0
+        }
+      }
+      geometry Box { size 0.1 0.6 0.02 }
+    }
+  ]
+  name "launch_H_left"
+}
+
+Solid {
+  translation -21.7 3 0.17
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.95 0.95 0.0
+          emissiveColor 0.3 0.3 0.0
+        }
+      }
+      geometry Box { size 0.1 0.6 0.02 }
+    }
+  ]
+  name "launch_H_right"
+}
+
+# Corner lights
+Solid {
+  translation -23.0 2.0 0.25
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.1 0.95 0.1 emissiveColor 0.05 0.5 0.05 }
+      }
+      geometry Sphere { radius 0.08 }
+    }
+  ]
+  name "launch_light_1"
+}
+
+Solid {
+  translation -21.0 2.0 0.25
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.1 0.95 0.1 emissiveColor 0.05 0.5 0.05 }
+      }
+      geometry Sphere { radius 0.08 }
+    }
+  ]
+  name "launch_light_2"
+}
+
+Solid {
+  translation -23.0 4.0 0.25
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.1 0.95 0.1 emissiveColor 0.05 0.5 0.05 }
+      }
+      geometry Sphere { radius 0.08 }
+    }
+  ]
+  name "launch_light_3"
+}
+
+Solid {
+  translation -21.0 4.0 0.25
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.1 0.95 0.1 emissiveColor 0.05 0.5 0.05 }
+      }
+      geometry Sphere { radius 0.08 }
+    }
+  ]
+  name "launch_light_4"
+}
+
+# ═══════════════════════════════════════════════════════
+#  URBAN ATMOSPHERE PROPS
+# ═══════════════════════════════════════════════════════
+
+# Streetlamp 1
+Solid {
+  translation -8 -5 0
+  children [
+    # Pole
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.25 0.25 0.28
+          specularColor 0.3 0.3 0.3
+        }
+      }
+      geometry Cylinder { radius 0.08 height 5.5 }
+    }
+    # Lamp head
+    Transform {
+      translation 0.3 0 2.85
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 1.0 0.95 0.8
+              emissiveColor 0.8 0.75 0.5
+            }
+          }
+          geometry Box { size 0.5 0.3 0.12 }
+        }
+      ]
+    }
+  ]
+  name "streetlamp_1"
+}
+
+# Streetlamp 2
+Solid {
+  translation 8 -5 0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.25 0.25 0.28
+          specularColor 0.3 0.3 0.3
+        }
+      }
+      geometry Cylinder { radius 0.08 height 5.5 }
+    }
+    Transform {
+      translation 0.3 0 2.85
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 1.0 0.95 0.8
+              emissiveColor 0.8 0.75 0.5
+            }
+          }
+          geometry Box { size 0.5 0.3 0.12 }
+        }
+      ]
+    }
+  ]
+  name "streetlamp_2"
+}
+
+# Streetlamp 3
+Solid {
+  translation -8 5 0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.25 0.25 0.28
+          specularColor 0.3 0.3 0.3
+        }
+      }
+      geometry Cylinder { radius 0.08 height 5.5 }
+    }
+    Transform {
+      translation 0.3 0 2.85
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 1.0 0.95 0.8
+              emissiveColor 0.8 0.75 0.5
+            }
+          }
+          geometry Box { size 0.5 0.3 0.12 }
+        }
+      ]
+    }
+  ]
+  name "streetlamp_3"
+}
+
+# Park bench 1
+Solid {
+  translation -12 -12 0
+  children [
+    # Seat
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.4 0.28 0.15 }
+      }
+      geometry Box { size 1.5 0.5 0.08 }
+    }
+    # Backrest
+    Transform {
+      translation 0 -0.2 0.25
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.4 0.28 0.15 }
+          }
+          geometry Box { size 1.5 0.08 0.4 }
+        }
+      ]
+    }
+    # Legs
+    Transform {
+      translation -0.55 0 -0.2
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.2 0.2 0.22 }
+          }
+          geometry Cylinder { radius 0.03 height 0.4 }
+        }
+      ]
+    }
+    Transform {
+      translation 0.55 0 -0.2
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.2 0.2 0.22 }
+          }
+          geometry Cylinder { radius 0.03 height 0.4 }
+        }
+      ]
+    }
+  ]
+  name "park_bench_1"
+}
+
+# Park bench 2
+Solid {
+  translation 12 8 0
+  rotation 0 0 1 1.57
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.4 0.28 0.15 }
+      }
+      geometry Box { size 1.5 0.5 0.08 }
+    }
+    Transform {
+      translation 0 -0.2 0.25
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.4 0.28 0.15 }
+          }
+          geometry Box { size 1.5 0.08 0.4 }
+        }
+      ]
+    }
+  ]
+  name "park_bench_2"
+}
+
+# Mailbox
+Solid {
+  translation -15 2 0.5
+  children [
+    # Post
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.15 0.2 0.55 }
+      }
+      geometry Cylinder { radius 0.06 height 1.0 }
+    }
+    # Box
+    Transform {
+      translation 0 0 0.6
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.15 0.2 0.55 }
+          }
+          geometry Box { size 0.35 0.25 0.4 }
+        }
+      ]
+    }
+  ]
+  name "mailbox"
+}
+
+# Traffic cone 1
+Solid {
+  translation 3 -10 0.15
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1.0 0.4 0.0
+          emissiveColor 0.3 0.1 0.0
+        }
+      }
+      geometry Cone { bottomRadius 0.15 height 0.35 }
+    }
+  ]
+  name "traffic_cone_1"
+}
+
+# Traffic cone 2
+Solid {
+  translation 5 -10 0.15
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1.0 0.4 0.0
+          emissiveColor 0.3 0.1 0.0
+        }
+      }
+      geometry Cone { bottomRadius 0.15 height 0.35 }
+    }
+  ]
+  name "traffic_cone_2"
+}
+
+# Trash can
+Solid {
+  translation -5 12 0.35
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.2 0.35 0.2
+          specularColor 0.15 0.15 0.15
+        }
+      }
+      geometry Cylinder { radius 0.25 height 0.7 }
+    }
+    # Lid
+    Transform {
+      translation 0 0 0.38
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.18 0.3 0.18 }
+          }
+          geometry Cylinder { radius 0.28 height 0.06 }
+        }
+      ]
+    }
+  ]
+  name "trash_can"
+}
+
+# Fire hydrant
+Solid {
+  translation 6 -2 0.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.8 0.1 0.05 }
+      }
+      geometry Cylinder { radius 0.12 height 0.5 }
+    }
+    Transform {
+      translation 0 0 0.3
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.8 0.1 0.05 }
+          }
+          geometry Sphere { radius 0.14 }
+        }
+      ]
+    }
+  ]
+  name "fire_hydrant"
+}
+
+# ═══════════════════════════════════════════════════════
+#  FOOD DELIVERY DRONE
+# ═══════════════════════════════════════════════════════
+Robot {
+  supervisor TRUE
+  translation -22 3 1.5
+  rotation 0 0 1 0
+  name "FoodDeliveryDrone"
+  controller "food_delivery_drone"
+  children [
+    GPS {
+      name "gps"
+    }
+    Compass {
+      name "compass"
+    }
+    Camera {
+      translation 0 0 -0.12
+      rotation 1 0 0 1.5708
+      name "camera"
+      fieldOfView 1.2
+      width 400
+      height 300
+    }
+    DistanceSensor {
+      translation 0.25 0 0
+      rotation 0 0 1 0
+      name "ps0"
+      lookupTable [0 0 0, 1000 10 0]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0.18 0.18 0
+      rotation 0 0 1 0.785
+      name "ps1"
+      lookupTable [0 0 0, 1000 10 0]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0 0.25 0
+      rotation 0 0 1 1.5708
+      name "ps2"
+      lookupTable [0 0 0, 1000 10 0]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.18 0.18 0
+      rotation 0 0 1 2.356
+      name "ps3"
+      lookupTable [0 0 0, 1000 10 0]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.25 0 0
+      rotation 0 0 1 3.14159
+      name "ps4"
+      lookupTable [0 0 0, 1000 10 0]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.18 -0.18 0
+      rotation 0 0 1 -2.356
+      name "ps5"
+      lookupTable [0 0 0, 1000 10 0]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0 -0.25 0
+      rotation 0 0 1 -1.5708
+      name "ps6"
+      lookupTable [0 0 0, 1000 10 0]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0.18 -0.18 0
+      rotation 0 0 1 -0.785
+      name "ps7"
+      lookupTable [0 0 0, 1000 10 0]
+      type "infra-red"
+    }
+
+    # Central body (white sleek)
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.95 0.95 0.92
+          specularColor 0.7 0.7 0.7
+        }
+      }
+      geometry Box { size 0.22 0.22 0.07 }
+    }
+
+    # Top dome
+    Transform {
+      translation 0 0 0.06
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 0.92 0.92 0.90
+              specularColor 0.8 0.8 0.8
+            }
+          }
+          geometry Cylinder { height 0.04 radius 0.12 }
+        }
+      ]
+    }
+
+    # Arms (4 diagonal)
+    Transform {
+      translation 0.16 -0.16 0
+      rotation 0 0 1 -0.785
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.20 0.20 0.22 }
+          }
+          geometry Box { size 0.25 0.035 0.025 }
+        }
+      ]
+    }
+    Transform {
+      translation 0.16 0.16 0
+      rotation 0 0 1 0.785
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.20 0.20 0.22 }
+          }
+          geometry Box { size 0.25 0.035 0.025 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.16 -0.16 0
+      rotation 0 0 1 0.785
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.20 0.20 0.22 }
+          }
+          geometry Box { size 0.25 0.035 0.025 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.16 0.16 0
+      rotation 0 0 1 -0.785
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.20 0.20 0.22 }
+          }
+          geometry Box { size 0.25 0.035 0.025 }
+        }
+      ]
+    }
+
+    # Motors (4)
+    Transform {
+      translation 0.28 -0.28 0.02
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.22 0.22 0.25 specularColor 0.6 0.6 0.6 }
+          }
+          geometry Cylinder { height 0.05 radius 0.04 }
+        }
+      ]
+    }
+    Transform {
+      translation 0.28 0.28 0.02
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.22 0.22 0.25 specularColor 0.6 0.6 0.6 }
+          }
+          geometry Cylinder { height 0.05 radius 0.04 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.28 -0.28 0.02
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.22 0.22 0.25 specularColor 0.6 0.6 0.6 }
+          }
+          geometry Cylinder { height 0.05 radius 0.04 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.28 0.28 0.02
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.22 0.22 0.25 specularColor 0.6 0.6 0.6 }
+          }
+          geometry Cylinder { height 0.05 radius 0.04 }
+        }
+      ]
+    }
+
+    # Rotors (transparent)
+    Transform {
+      translation 0.28 -0.28 0.05
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.5 0.5 0.5 transparency 0.7 }
+          }
+          geometry Cylinder { height 0.008 radius 0.12 }
+        }
+      ]
+    }
+    Transform {
+      translation 0.28 0.28 0.05
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.5 0.5 0.5 transparency 0.7 }
+          }
+          geometry Cylinder { height 0.008 radius 0.12 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.28 -0.28 0.05
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.5 0.5 0.5 transparency 0.7 }
+          }
+          geometry Cylinder { height 0.008 radius 0.12 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.28 0.28 0.05
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.5 0.5 0.5 transparency 0.7 }
+          }
+          geometry Cylinder { height 0.008 radius 0.12 }
+        }
+      ]
+    }
+
+    # Cargo box (underneath - food container)
+    Transform {
+      translation 0 0 -0.09
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 0.95 0.45 0.1
+              specularColor 0.4 0.4 0.4
+            }
+          }
+          geometry Box { size 0.18 0.18 0.1 }
+        }
+      ]
+    }
+
+    # Cargo box lid
+    Transform {
+      translation 0 0 -0.04
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.90 0.42 0.08 }
+          }
+          geometry Box { size 0.19 0.19 0.01 }
+        }
+      ]
+    }
+
+    # Landing gear
+    Transform {
+      translation 0 -0.10 -0.15
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.25 0.25 0.28 }
+          }
+          geometry Box { size 0.35 0.025 0.025 }
+        }
+      ]
+    }
+    Transform {
+      translation 0 0.10 -0.15
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.25 0.25 0.28 }
+          }
+          geometry Box { size 0.35 0.025 0.025 }
+        }
+      ]
+    }
+    # Struts
+    Transform {
+      translation 0.08 -0.10 -0.08
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.25 0.25 0.28 }
+          }
+          geometry Box { size 0.02 0.02 0.14 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.08 -0.10 -0.08
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.25 0.25 0.28 }
+          }
+          geometry Box { size 0.02 0.02 0.14 }
+        }
+      ]
+    }
+    Transform {
+      translation 0.08 0.10 -0.08
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.25 0.25 0.28 }
+          }
+          geometry Box { size 0.02 0.02 0.14 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.08 0.10 -0.08
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.25 0.25 0.28 }
+          }
+          geometry Box { size 0.02 0.02 0.14 }
+        }
+      ]
+    }
+
+    # Nav LEDs
+    Transform {
+      translation 0.12 0 0.03
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.1 0.95 0.1 emissiveColor 0.05 0.6 0.05 }
+          }
+          geometry Sphere { radius 0.012 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.12 0 0.03
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.95 0.1 0.1 emissiveColor 0.6 0.05 0.05 }
+          }
+          geometry Sphere { radius 0.012 }
+        }
+      ]
+    }
+
+    # Status ring (blue for delivery mode)
+    Transform {
+      translation 0 0 0.09
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 0.2 0.5 0.95
+              emissiveColor 0.1 0.25 0.5
+            }
+          }
+          geometry Cylinder { height 0.008 radius 0.07 }
+        }
+      ]
+    }
+  ]
+  boundingObject Box { size 0.60 0.60 0.15 }
+}

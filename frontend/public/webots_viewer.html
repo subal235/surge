@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SURGE - Robot Telemetry Viewer</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .status {
+            margin-top: 5px;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        #viewer-container {
+            width: 100%;
+            height: calc(100vh - 70px);
+            background: #1a1a1a;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        #map-container {
+            background: #0f0f0f;
+            border-radius: 8px;
+            border: 2px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
+        #map-canvas {
+            width: 100%;
+            height: 100%;
+        }
+        #telemetry-panel {
+            background: #0f0f0f;
+            border-radius: 8px;
+            border: 2px solid #333;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .telemetry-section {
+            margin-bottom: 20px;
+        }
+        .telemetry-section h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #667eea;
+            text-transform: uppercase;
+        }
+        .telemetry-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #222;
+            font-size: 13px;
+        }
+        .telemetry-label {
+            color: #888;
+        }
+        .telemetry-value {
+            color: #fff;
+            font-weight: 500;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            border-radius: 8px;
+        }
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .connection-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        .connected { background: #10b981; }
+        .disconnected { background: #ef4444; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 SURGE - Robot Telemetry Viewer</h1>
+        <div class="status" id="status">
+            <span class="connection-indicator disconnected" id="status-indicator"></span>
+            Connecting to simulation...
+        </div>
+    </div>
+
+    <div id="viewer-container">
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Connecting to Webots...</p>
+            <p style="opacity: 0.7; font-size: 14px;">ws://localhost:1234</p>
+        </div>
+
+        <div id="map-container" style="display: none;">
+            <canvas id="map-canvas"></canvas>
+        </div>
+
+        <div id="telemetry-panel" style="display: none;">
+            <div class="telemetry-section">
+                <h3>Connection</h3>
+                <div class="telemetry-item">
+                    <span class="telemetry-label">Status</span>
+                    <span class="telemetry-value" id="conn-status">Disconnected</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="telemetry-label">Updates/sec</span>
+                    <span class="telemetry-value" id="update-rate">0</span>
+                </div>
+            </div>
+
+            <div class="telemetry-section">
+                <h3>Robot Position</h3>
+                <div class="telemetry-item">
+                    <span class="telemetry-label">X</span>
+                    <span class="telemetry-value" id="pos-x">--</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="telemetry-label">Y</span>
+                    <span class="telemetry-value" id="pos-y">--</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="telemetry-label">Z</span>
+                    <span class="telemetry-value" id="pos-z">--</span>
+                </div>
+            </div>
+
+            <div class="telemetry-section">
+                <h3>Simulation</h3>
+                <div class="telemetry-item">
+                    <span class="telemetry-label">Time</span>
+                    <span class="telemetry-value" id="sim-time">0.0s</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="telemetry-label">Last Update</span>
+                    <span class="telemetry-value" id="last-update">Never</span>
+                </div>
+            </div>
+
+            <div class="telemetry-section">
+                <h3>Map View</h3>
+                <div class="telemetry-item">
+                    <span class="telemetry-label">Grid</span>
+                    <span class="telemetry-value">30m x 30m</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="telemetry-label">Robot</span>
+                    <span class="telemetry-value">🔵 Blue dot</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="telemetry-label">Trail</span>
+                    <span class="telemetry-value">Last 100 positions</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const statusEl = document.getElementById('status');
+        const statusIndicator = document.getElementById('status-indicator');
+        const loadingEl = document.getElementById('loading');
+        const mapContainer = document.getElementById('map-container');
+        const telemetryPanel = document.getElementById('telemetry-panel');
+        const canvas = document.getElementById('map-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let ws;
+        let robotPos = { x: 0, y: 0, z: 0 };
+        let robotTrail = [];
+        const maxTrailLength = 100;
+        let updateCount = 0;
+        let lastTime = Date.now();
+        let simTime = 0;
+
+        // Resize canvas
+        function resizeCanvas() {
+            canvas.width = mapContainer.clientWidth;
+            canvas.height = mapContainer.clientHeight;
+            drawMap();
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Draw 2D map
+        function drawMap() {
+            const w = canvas.width;
+            const h = canvas.height;
+            const cx = w / 2;
+            const cy = h / 2;
+            const scale = Math.min(w, h) / 30; // 30m grid
+
+            // Clear
+            ctx.fillStyle = '#0f0f0f';
+            ctx.fillRect(0, 0, w, h);
+
+            // Grid
+            ctx.strokeStyle = '#1a1a1a';
+            ctx.lineWidth = 1;
+            for (let i = -15; i <= 15; i++) {
+                // Vertical lines
+                ctx.beginPath();
+                ctx.moveTo(cx + i * scale, 0);
+                ctx.lineTo(cx + i * scale, h);
+                ctx.stroke();
+
+                // Horizontal lines
+                ctx.beginPath();
+                ctx.moveTo(0, cy + i * scale);
+                ctx.lineTo(w, cy + i * scale);
+                ctx.stroke();
+            }
+
+            // Axes
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(cx, 0);
+            ctx.lineTo(cx, h);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(0, cy);
+            ctx.lineTo(w, cy);
+            ctx.stroke();
+
+            // Trail
+            if (robotTrail.length > 1) {
+                ctx.strokeStyle = 'rgba(102, 126, 234, 0.3)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                robotTrail.forEach((pos, i) => {
+                    const x = cx + pos.x * scale;
+                    const y = cy - pos.y * scale;
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+            }
+
+            // Robot
+            const rx = cx + robotPos.x * scale;
+            const ry = cy - robotPos.y * scale;
+            ctx.fillStyle = '#667eea';
+            ctx.beginPath();
+            ctx.arc(rx, ry, 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+        // Update telemetry display
+        function updateTelemetry() {
+            document.getElementById('pos-x').textContent = robotPos.x.toFixed(2) + ' m';
+            document.getElementById('pos-y').textContent = robotPos.y.toFixed(2) + ' m';
+            document.getElementById('pos-z').textContent = robotPos.z.toFixed(2) + ' m';
+            document.getElementById('sim-time').textContent = (simTime / 1000).toFixed(1) + ' s';
+            document.getElementById('last-update').textContent = new Date().toLocaleTimeString();
+
+            const now = Date.now();
+            if (now - lastTime >= 1000) {
+                document.getElementById('update-rate').textContent = updateCount;
+                updateCount = 0;
+                lastTime = now;
+            }
+        }
+
+        // Connect to WebSocket
+        function connect() {
+            ws = new WebSocket('ws://localhost:1234');
+
+            ws.onopen = function() {
+                console.log('✅ Connected to Webots');
+                statusEl.innerHTML = '<span class="connection-indicator connected" id="status-indicator"></span>Connected to simulation';
+                document.getElementById('conn-status').textContent = 'Connected';
+                loadingEl.style.display = 'none';
+                mapContainer.style.display = 'block';
+                telemetryPanel.style.display = 'block';
+                resizeCanvas();
+            };
+
+            ws.onmessage = function(event) {
+                try {
+                    updateCount++;
+                    let messageData = event.data;
+
+                    // Strip content-type prefix
+                    if (typeof messageData === 'string' && messageData.includes(':')) {
+                        const colonIndex = messageData.indexOf(':');
+                        const prefix = messageData.substring(0, colonIndex);
+                        if (prefix.includes('/')) {
+                            messageData = messageData.substring(colonIndex + 1);
+                        }
+                    }
+
+                    const data = JSON.parse(messageData);
+
+                    if (data.time) {
+                        simTime = data.time;
+                    }
+
+                    if (data.updates) {
+                        data.updates.forEach(update => {
+                            if (update.translation) {
+                                const parts = update.translation.split(' ').map(Number);
+                                robotPos = { x: parts[0], y: parts[1], z: parts[2] };
+                                robotTrail.push({ ...robotPos });
+                                if (robotTrail.length > maxTrailLength) {
+                                    robotTrail.shift();
+                                }
+                            }
+                        });
+
+                        drawMap();
+                        updateTelemetry();
+                    }
+                } catch (e) {
+                    console.error('Error:', e);
+                }
+            };
+
+            ws.onerror = function(error) {
+                console.error('WebSocket error:', error);
+                statusEl.innerHTML = '<span class="connection-indicator disconnected"></span>Connection error';
+                document.getElementById('conn-status').textContent = 'Error';
+            };
+
+            ws.onclose = function() {
+                console.log('Disconnected');
+                statusEl.innerHTML = '<span class="connection-indicator disconnected"></span>Disconnected - retrying...';
+                document.getElementById('conn-status').textContent = 'Disconnected';
+                setTimeout(connect, 2000);
+            };
+        }
+
+        connect();
+    </script>
+</body>
+</html>

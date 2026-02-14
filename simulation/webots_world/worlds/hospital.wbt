@@ -1,0 +1,1031 @@
+#VRML_SIM R2025a utf8
+
+WorldInfo {
+  title "SURGE Hospital - Autonomous Delivery Robot Testing"
+  basicTimeStep 32
+  contactProperties [
+    ContactProperties {
+      coulombFriction [0.8]
+    }
+  ]
+}
+
+Viewpoint {
+  position -8 -18 14
+  orientation 0.7071 0.7071 0 2.35619
+  follow "SurgeBot"
+  followType "None"
+  followSmoothness 0.1
+}
+
+Background {
+  skyColor [0.35 0.40 0.55]
+  luminosity 0.8
+}
+
+DirectionalLight {
+  direction 0.5 0.5 -1
+  intensity 1.5
+  castShadows TRUE
+  color 0.95 0.98 1.0
+}
+
+DirectionalLight {
+  direction -0.5 -0.5 -1
+  intensity 0.7
+  castShadows TRUE
+  color 0.9 0.95 1.0
+}
+
+# Dramatic ceiling lights with strong shadows
+PointLight {
+  attenuation 0 0 0.05
+  intensity 2.5
+  location 0 0 4.5
+  color 1.0 0.98 0.95
+  castShadows TRUE
+}
+
+# Gold accent lights (matching UI primary color #ffd700)
+PointLight {
+  attenuation 0 0 0.08
+  intensity 2.0
+  location -10 5 4.0
+  color 1.0 0.84 0.0
+  castShadows FALSE
+}
+
+PointLight {
+  attenuation 0 0 0.08
+  intensity 2.0
+  location 10 -5 4.0
+  color 1.0 0.84 0.0
+  castShadows FALSE
+}
+
+# Cyan accent lights (matching UI cyan #00d9ff)
+PointLight {
+  attenuation 0 0 0.1
+  intensity 1.5
+  location 0 10 3.5
+  color 0.0 0.85 1.0
+  castShadows FALSE
+}
+
+PointLight {
+  attenuation 0 0 0.1
+  intensity 1.5
+  location 0 -10 3.5
+  color 0.0 0.85 1.0
+  castShadows FALSE
+}
+
+# MAIN FLOOR (Light clinical gray)
+Solid {
+  translation 0 0 -0.1
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/tiles.jpg"]
+        }
+        roughness 0.2
+        metalness 0.05
+        normalMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/tiles.jpg"]
+        }
+        occlusionMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/tiles.jpg"]
+        }
+        textureTransform TextureTransform {
+          scale 12 10
+        }
+      }
+      geometry Box { size 32 28 0.2 }
+    }
+  ]
+  name "floor"
+  boundingObject Box { size 32 28 0.2 }
+}
+
+# === OUTER WALLS ===
+Solid {
+  translation 0 13 1.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/concrete.jpg"]
+        }
+        roughness 0.7
+        metalness 0.0
+        normalMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/concrete.jpg"]
+        }
+        textureTransform TextureTransform {
+          scale 6 2
+        }
+      }
+      geometry Box { size 34 0.25 3 }
+    }
+  ]
+  name "wall_north"
+  boundingObject Box { size 34 0.25 3 }
+}
+
+Solid {
+  translation 0 -13 1.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/concrete.jpg"]
+        }
+        roughness 0.7
+        metalness 0.0
+        normalMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/concrete.jpg"]
+        }
+        textureTransform TextureTransform {
+          scale 6 2
+        }
+      }
+      geometry Box { size 34 0.25 3 }
+    }
+  ]
+  name "wall_south"
+  boundingObject Box { size 34 0.25 3 }
+}
+
+Solid {
+  translation -16 0 1.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/concrete.jpg"]
+        }
+        roughness 0.7
+        metalness 0.0
+        normalMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/concrete.jpg"]
+        }
+        textureTransform TextureTransform {
+          scale 6 2
+        }
+      }
+      geometry Box { size 0.25 28 3 }
+    }
+  ]
+  name "wall_west"
+  boundingObject Box { size 0.25 28 3 }
+}
+
+Solid {
+  translation 16 0 1.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/concrete.jpg"]
+        }
+        roughness 0.7
+        metalness 0.0
+        normalMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/concrete.jpg"]
+        }
+        textureTransform TextureTransform {
+          scale 6 2
+        }
+      }
+      geometry Box { size 0.25 28 3 }
+    }
+  ]
+  name "wall_east"
+  boundingObject Box { size 0.25 28 3 }
+}
+
+# === MAIN CORRIDOR (Light mint green accent stripe)
+Solid {
+  translation 0 0 0.01
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.85 0.93 0.88 }
+      }
+      geometry Box { size 6 28 0.15 }
+    }
+  ]
+  name "corridor_accent"
+  boundingObject Box { size 6 28 0.15 }
+}
+
+# === LEFT WING DIVIDER ===
+Solid {
+  translation -8 0 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.78 0.85 0.92 }
+      }
+      geometry Box { size 0.2 28 3 }
+    }
+  ]
+  name "divider_left_wing"
+  boundingObject Box { size 0.2 28 3 }
+}
+
+# === RIGHT WING DIVIDER ===
+Solid {
+  translation 8 0 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.78 0.85 0.92 }
+      }
+      geometry Box { size 0.2 28 3 }
+    }
+  ]
+  name "divider_right_wing"
+  boundingObject Box { size 0.2 28 3 }
+}
+
+# === PATIENT ROOMS (LEFT WING) ===
+
+# Patient Room 1 - Bed
+Solid {
+  translation -10 5 0.35
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.95 0.98 1.0 }
+      }
+      geometry Box { size 2.2 1.0 0.7 }
+    }
+  ]
+  name "patient_bed_1"
+  boundingObject Box { size 2.2 1.0 0.7 }
+}
+
+# Patient Room 1 - IV Stand
+Solid {
+  translation -11 5.8 0.85
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.75 0.80 0.88 }
+      }
+      geometry Cylinder { height 1.7 radius 0.1 }
+    }
+  ]
+  name "iv_stand_1"
+  boundingObject Cylinder { height 1.7 radius 0.1 }
+}
+
+# Patient Room 2 - Bed
+Solid {
+  translation -10 -5 0.35
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.95 0.98 1.0 }
+      }
+      geometry Box { size 2.2 1.0 0.7 }
+    }
+  ]
+  name "patient_bed_2"
+  boundingObject Box { size 2.2 1.0 0.7 }
+}
+
+# Patient Room 2 - Monitor Stand
+Solid {
+  translation -11 -6 0.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.80 0.82 0.85 }
+      }
+      geometry Box { size 0.5 0.3 1.0 }
+    }
+  ]
+  name "monitor_stand_2"
+  boundingObject Box { size 0.5 0.3 1.0 }
+}
+
+# === CENTRAL NURSING STATION ===
+Solid {
+  translation -1 11 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.85 0.88 0.92 }
+      }
+      geometry Box { size 3.5 1.8 0.8 }
+    }
+  ]
+  name "nursing_desk"
+  boundingObject Box { size 3.5 1.8 0.8 }
+}
+
+# === MEDICAL SUPPLY CART ===
+Solid {
+  translation 0 6 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.90 0.92 0.95 }
+      }
+      geometry Box { size 0.8 0.6 0.8 }
+    }
+  ]
+  name "supply_cart"
+  boundingObject Box { size 0.8 0.6 0.8 }
+}
+
+# === HYGIENE STATION ===
+Solid {
+  translation 0 -10 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.85 0.92 0.98 }
+      }
+      geometry Box { size 1.2 0.9 0.8 }
+    }
+  ]
+  name "hygiene_station"
+  boundingObject Box { size 1.2 0.9 0.8 }
+}
+
+# === RIGHT WING PATIENT ROOMS ===
+
+# Patient Room 3 - Bed
+Solid {
+  translation 10 7 0.35
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.95 0.98 1.0 }
+      }
+      geometry Box { size 2.2 1.0 0.7 }
+    }
+  ]
+  name "patient_bed_3"
+  boundingObject Box { size 2.2 1.0 0.7 }
+}
+
+# Patient Room 3 - IV Stand
+Solid {
+  translation 11.2 7.8 0.85
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.75 0.80 0.88 }
+      }
+      geometry Cylinder { height 1.7 radius 0.1 }
+    }
+  ]
+  name "iv_stand_3"
+  boundingObject Cylinder { height 1.7 radius 0.1 }
+}
+
+# Patient Recovery Chair
+Solid {
+  translation 10 -8 0.35
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.82 0.85 0.90 }
+      }
+      geometry Box { size 1.2 1.4 1.0 }
+    }
+  ]
+  name "recovery_chair"
+  boundingObject Box { size 1.2 1.4 1.0 }
+}
+
+# === EQUIPMENT STORAGE ===
+Solid {
+  translation 12 10 0.6
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.88 0.90 0.92 }
+      }
+      geometry Box { size 2.0 1.2 1.2 }
+    }
+  ]
+  name "equipment_cabinet"
+  boundingObject Box { size 2.0 1.2 1.2 }
+}
+
+# === RECEPTION/ENTRANCE AREA ===
+
+# RECEPTION DESK (Large central desk - light gray)
+Solid {
+  translation -3 11 0.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.82 0.85 0.88 }
+      }
+      geometry Box { size 4.5 1.5 1.0 }
+    }
+  ]
+  name "reception_desk"
+  boundingObject Box { size 4.5 1.5 1.0 }
+}
+
+# RECEPTION COUNTER HEIGHT (Front counter)
+Solid {
+  translation -3 12.2 0.7
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.78 0.82 0.86 }
+      }
+      geometry Box { size 4.5 0.4 1.4 }
+    }
+  ]
+  name "reception_counter"
+  boundingObject Box { size 4.5 0.4 1.4 }
+}
+
+# RECEPTION CHAIR (Behind desk)
+Solid {
+  translation -3 10.2 0.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.20 0.20 0.25 }
+      }
+      geometry Box { size 0.7 0.7 1.0 }
+    }
+  ]
+  name "reception_chair"
+  boundingObject Box { size 0.7 0.7 1.0 }
+}
+
+# WAITING AREA SEATING 1 (Left side)
+Solid {
+  translation -8 12 0.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.75 0.75 0.80 }
+      }
+      geometry Box { size 1.2 0.8 1.0 }
+    }
+  ]
+  name "waiting_seat_1"
+  boundingObject Box { size 1.2 0.8 1.0 }
+}
+
+# WAITING AREA SEATING 2 (Right side)
+Solid {
+  translation 3 12 0.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.75 0.75 0.80 }
+      }
+      geometry Box { size 1.2 0.8 1.0 }
+    }
+  ]
+  name "waiting_seat_2"
+  boundingObject Box { size 1.2 0.8 1.0 }
+}
+
+# MAIN ENTRANCE VESTIBULE (Recessed entrance area)
+Solid {
+  translation -14.2 0 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.88 0.90 0.92 }
+      }
+      geometry Box { size 2.0 3.5 0.8 }
+    }
+  ]
+  name "entrance_vestibule"
+  boundingObject Box { size 2.0 3.5 0.8 }
+}
+
+# === PATIENT ROOM 1 DOOR ===
+Solid {
+  translation -8.5 5 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.95 0.95 0.98 }
+      }
+      geometry Box { size 0.08 1.2 2.0 }
+    }
+  ]
+  name "room_1_door"
+  boundingObject Box { size 0.08 1.2 2.0 }
+}
+
+# === PATIENT ROOM 2 DOOR ===
+Solid {
+  translation -8.5 -5 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.95 0.95 0.98 }
+      }
+      geometry Box { size 0.08 1.2 2.0 }
+    }
+  ]
+  name "room_2_door"
+  boundingObject Box { size 0.08 1.2 2.0 }
+}
+
+# === PATIENT ROOM 3 DOOR ===
+Solid {
+  translation 12.5 7 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.95 0.95 0.98 }
+      }
+      geometry Box { size 0.08 1.2 2.0 }
+    }
+  ]
+  name "room_3_door"
+  boundingObject Box { size 0.08 1.2 2.0 }
+}
+
+# === EMERGENCY EXIT DOOR (Vibrant danger red matching UI #ff3b3b) ===
+Solid {
+  translation 15 0 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1.0 0.23 0.23
+          emissiveColor 0.8 0.1 0.1
+        }
+      }
+      geometry Box { size 0.1 1.5 2.0 }
+    }
+  ]
+  name "emergency_exit_door"
+  boundingObject Box { size 0.1 1.5 2.0 }
+}
+
+# Red warning light above emergency door
+PointLight {
+  attenuation 0 0 0.3
+  intensity 1.5
+  location 15 0 2.5
+  color 1.0 0.23 0.23
+  castShadows FALSE
+}
+
+# === SUPPLY ROOM DOOR ===
+Solid {
+  translation 1.5 12 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.90 0.90 0.93 }
+      }
+      geometry Box { size 0.08 1.2 2.0 }
+    }
+  ]
+  name "supply_room_door"
+  boundingObject Box { size 0.08 1.2 2.0 }
+}
+
+# === WHEELCHAIR ===
+Solid {
+  translation -12 -9 0.35
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.15 0.15 0.20 }
+      }
+      geometry Box { size 0.7 0.65 0.7 }
+    }
+  ]
+  name "wheelchair"
+  boundingObject Box { size 0.7 0.65 0.7 }
+}
+
+# === STRETCHER ===
+Solid {
+  translation 13 -10 0.3
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.92 0.95 0.98 }
+      }
+      geometry Box { size 2.0 0.8 0.6 }
+    }
+  ]
+  name "stretcher"
+  boundingObject Box { size 2.0 0.8 0.6 }
+}
+
+# === EMERGENCY EXIT SIGNS (Vibrant glowing green matching UI #00ff88) ===
+Solid {
+  translation -15.5 0 2.6
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.0 1.0 0.53
+          emissiveColor 0.0 0.8 0.42
+        }
+      }
+      geometry Box { size 0.05 0.8 0.3 }
+    }
+  ]
+  name "exit_sign_west"
+}
+
+# Spot light for exit sign glow effect
+SpotLight {
+  attenuation 0 0 0.2
+  beamWidth 0.8
+  cutOffAngle 1.0
+  direction 1 0 0
+  intensity 1.2
+  location -15.5 0 2.6
+  color 0.0 1.0 0.53
+  castShadows FALSE
+}
+
+Solid {
+  translation 15.5 0 2.6
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.0 1.0 0.53
+          emissiveColor 0.0 0.8 0.42
+        }
+      }
+      geometry Box { size 0.05 0.8 0.3 }
+    }
+  ]
+  name "exit_sign_east"
+}
+
+# Spot light for exit sign glow effect
+SpotLight {
+  attenuation 0 0 0.2
+  beamWidth 0.8
+  cutOffAngle 1.0
+  direction -1 0 0
+  intensity 1.2
+  location 15.5 0 2.6
+  color 0.0 1.0 0.53
+  castShadows FALSE
+}
+
+# === FIRE EXTINGUISHER (Red, wall-mounted) ===
+Solid {
+  translation -15.7 6 0.8
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.9 0.1 0.05 }
+      }
+      geometry Cylinder { height 0.5 radius 0.08 }
+    }
+  ]
+  name "fire_extinguisher_1"
+}
+
+Solid {
+  translation 15.7 -3 0.8
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.9 0.1 0.05 }
+      }
+      geometry Cylinder { height 0.5 radius 0.08 }
+    }
+  ]
+  name "fire_extinguisher_2"
+}
+
+# === HAND SANITIZER DISPENSER ===
+Solid {
+  translation -7.8 3 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.95 0.95 0.98 }
+      }
+      geometry Box { size 0.12 0.1 0.25 }
+    }
+  ]
+  name "sanitizer_1"
+}
+
+Solid {
+  translation 8.2 -2 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.95 0.95 0.98 }
+      }
+      geometry Box { size 0.12 0.1 0.25 }
+    }
+  ]
+  name "sanitizer_2"
+}
+
+# === MEDICAL WASTE BIN (Vibrant warning yellow matching UI #ff9500) ===
+Solid {
+  translation -6 -8 0.3
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1.0 0.58 0.0
+          emissiveColor 0.8 0.4 0.0
+        }
+      }
+      geometry Cylinder { height 0.6 radius 0.2 }
+    }
+  ]
+  name "biohazard_bin_1"
+}
+
+Solid {
+  translation 6 8 0.3
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1.0 0.58 0.0
+          emissiveColor 0.8 0.4 0.0
+        }
+      }
+      geometry Cylinder { height 0.6 radius 0.2 }
+    }
+  ]
+  name "biohazard_bin_2"
+}
+
+# === OXYGEN TANK (Tall cylinder, light blue) ===
+Solid {
+  translation -12 7 0.6
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.4 0.65 0.85 }
+      }
+      geometry Cylinder { height 1.2 radius 0.12 }
+    }
+  ]
+  name "oxygen_tank_1"
+}
+
+# === FLOOR DIRECTIONAL ARROWS (Vibrant cyan guidance path matching UI #00d9ff) ===
+Solid {
+  translation 0 -6 0.02
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.0 0.85 1.0
+          emissiveColor 0.0 0.6 0.8
+        }
+      }
+      geometry Box { size 0.6 1.0 0.01 }
+    }
+  ]
+  name "floor_arrow_1"
+}
+
+Solid {
+  translation 0 0 0.02
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.0 0.85 1.0
+          emissiveColor 0.0 0.6 0.8
+        }
+      }
+      geometry Box { size 0.6 1.0 0.01 }
+    }
+  ]
+  name "floor_arrow_2"
+}
+
+Solid {
+  translation 0 6 0.02
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.0 0.85 1.0
+          emissiveColor 0.0 0.6 0.8
+        }
+      }
+      geometry Box { size 0.6 1.0 0.01 }
+    }
+  ]
+  name "floor_arrow_3"
+}
+
+# === CEILING PANELS (Visible grid) ===
+Solid {
+  translation 0 0 3.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.92 0.93 0.95 }
+      }
+      geometry Box { size 32 28 0.05 }
+    }
+  ]
+  name "ceiling"
+}
+
+# === DELIVERY ZONE (Glowing gold platform matching UI #ffd700) ===
+Solid {
+  translation 1 -11.5 0.03
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1.0 0.84 0.0
+          emissiveColor 0.8 0.6 0.0
+          transparency 0.2
+        }
+      }
+      geometry Cylinder { height 0.02 radius 1.2 }
+    }
+  ]
+  name "delivery_zone"
+}
+
+# Spot light illuminating delivery zone
+SpotLight {
+  attenuation 0 0 0.15
+  beamWidth 1.2
+  cutOffAngle 1.5
+  direction 0 0 -1
+  intensity 2.0
+  location 1 -11.5 3.0
+  color 1.0 0.84 0.0
+  castShadows FALSE
+}
+
+# === DELIVERY ROBOT (SURGE - Realistic TurtleBot3 with Webots Controller) ===
+Robot {
+  supervisor TRUE
+  translation 1 -11.5 0.1
+  rotation 0 0 1 0
+  name "SurgeBot"
+  controller "surge_robot"
+  children [
+    # GPS sensor for position tracking
+    GPS {
+      name "gps"
+    }
+    # Compass sensor for orientation
+    Compass {
+      name "compass"
+    }
+    # Camera for first-person view
+    Camera {
+      translation 0.15 0 0.05
+      rotation 0 0 1 0
+      name "camera"
+      fieldOfView 1.047
+      width 320
+      height 240
+    }
+    # Main body (rounded)
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.1 0.1 0.15 }
+      }
+      geometry Box { size 0.32 0.32 0.14 }
+    }
+    # Top plate
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.15 0.15 0.20 }
+      }
+      geometry Box { size 0.35 0.35 0.02 }
+      translation 0 0 0.09
+    }
+    # Left wheel
+    Solid {
+      translation -0.165 0.10 0.055
+      rotation 0 1 0 0
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.05 0.05 0.08 }
+          }
+          geometry Cylinder { height 0.015 radius 0.055 }
+        }
+      ]
+      name "left_wheel"
+      boundingObject Cylinder { height 0.015 radius 0.055 }
+    }
+    # Right wheel
+    Solid {
+      translation -0.165 -0.10 0.055
+      rotation 0 1 0 0
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.05 0.05 0.08 }
+          }
+          geometry Cylinder { height 0.015 radius 0.055 }
+        }
+      ]
+      name "right_wheel"
+      boundingObject Cylinder { height 0.015 radius 0.055 }
+    }
+    # Front caster wheel
+    Solid {
+      translation 0.12 0 0.01
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.25 0.25 0.28 }
+          }
+          geometry Sphere { radius 0.015 }
+        }
+      ]
+      name "caster_wheel"
+      boundingObject Sphere { radius 0.015 }
+    }
+    # Sensor tower (front)
+    Transform {
+      translation 0.14 0 0.12
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.2 0.2 0.25 }
+          }
+          geometry Cylinder { height 0.08 radius 0.02 }
+        }
+      ]
+    }
+    # Vibrant cyan indicator light (matching UI #00d9ff)
+    Transform {
+      translation 0.12 0 0.18
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 0.0 0.85 1.0
+              emissiveColor 0.0 0.6 0.9
+            }
+          }
+          geometry Sphere { radius 0.018 }
+        }
+        PointLight {
+          attenuation 0 0 1.0
+          intensity 0.8
+          color 0.0 0.85 1.0
+          castShadows FALSE
+        }
+      ]
+    }
+    # Gold status LED (matching UI primary #ffd700)
+    Transform {
+      translation 0.10 0.08 0.16
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 1.0 0.84 0.0
+              emissiveColor 1.0 0.7 0.0
+            }
+          }
+          geometry Sphere { radius 0.012 }
+        }
+      ]
+    }
+    # Gold status LED (symmetric)
+    Transform {
+      translation 0.10 -0.08 0.16
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 1.0 0.84 0.0
+              emissiveColor 1.0 0.7 0.0
+            }
+          }
+          geometry Sphere { radius 0.012 }
+        }
+      ]
+    }
+  ]
+  boundingObject Box { size 0.32 0.32 0.14 }
+}

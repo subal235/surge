@@ -1,0 +1,826 @@
+#VRML_SIM R2025a utf8
+
+WorldInfo {
+  title "SURGE Agriculture Field - Crop Monitoring Robot"
+  basicTimeStep 32
+  contactProperties [
+    ContactProperties {
+      coulombFriction [0.6]
+    }
+  ]
+}
+
+Viewpoint {
+  position -8 -20 16
+  orientation 0.7071 0.7071 0 2.35619
+  follow "SurgeBot"
+  followType "None"
+  followSmoothness 0.1
+}
+
+Background {
+  skyColor [0.45 0.72 1.0]
+  luminosity 1.0
+}
+
+DirectionalLight {
+  direction 0.5 0.5 -1
+  intensity 1.2
+  castShadows TRUE
+}
+
+DirectionalLight {
+  direction -0.5 -0.5 -1
+  intensity 0.4
+  castShadows FALSE
+}
+
+# Warm sunlight point for golden hour feel
+PointLight {
+  attenuation 0 0 0.015
+  intensity 1.5
+  location 0 0 15
+  color 1.0 0.95 0.80
+}
+
+# FIELD GROUND (Rich soil brown)
+Solid {
+  translation 0 0 -0.1
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/sand.jpg"]
+        }
+        roughness 0.95
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 15 12
+        }
+      }
+      geometry Box { size 38 32 0.2 }
+    }
+  ]
+  name "field"
+  boundingObject Box { size 38 32 0.2 }
+}
+
+# GRASS BORDER (Bright green edges)
+Solid {
+  translation 0 15.5 0.01
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/grass.jpg"]
+        }
+        roughness 0.85
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 10 1
+        }
+      }
+      geometry Box { size 38 1 0.15 }
+    }
+  ]
+  name "grass_north"
+  boundingObject Box { size 38 1 0.15 }
+}
+
+Solid {
+  translation 0 -15.5 0.01
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/grass.jpg"]
+        }
+        roughness 0.85
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 10 1
+        }
+      }
+      geometry Box { size 38 1 0.15 }
+    }
+  ]
+  name "grass_south"
+  boundingObject Box { size 38 1 0.15 }
+}
+
+# === BOUNDARY FENCE WALLS ===
+# North fence
+Solid {
+  translation 0 16 1.0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/wood.jpg"]
+        }
+        roughness 0.8
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 4 2
+        }
+      }
+      geometry Box { size 38 0.2 2.0 }
+    }
+  ]
+  name "fence_north"
+  boundingObject Box { size 38 0.2 2.0 }
+}
+
+# South fence
+Solid {
+  translation 0 -16 1.0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/wood.jpg"]
+        }
+        roughness 0.8
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 4 2
+        }
+      }
+      geometry Box { size 38 0.2 2.0 }
+    }
+  ]
+  name "fence_south"
+  boundingObject Box { size 38 0.2 2.0 }
+}
+
+# East fence
+Solid {
+  translation 19 0 1.0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/wood.jpg"]
+        }
+        roughness 0.8
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 4 2
+        }
+      }
+      geometry Box { size 0.2 32 2.0 }
+    }
+  ]
+  name "fence_east"
+  boundingObject Box { size 0.2 32 2.0 }
+}
+
+# West fence
+Solid {
+  translation -19 0 1.0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/wood.jpg"]
+        }
+        roughness 0.8
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 4 2
+        }
+      }
+      geometry Box { size 0.2 32 2.0 }
+    }
+  ]
+  name "fence_west"
+  boundingObject Box { size 0.2 32 2.0 }
+}
+
+# === FARMING PLOTS WITH DIVISIONS ===
+
+# PATH/ROAD 1 (Main path - light brown)
+Solid {
+  translation 0 0 0.01
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.65 0.55 0.40 }
+      }
+      geometry Box { size 3 32 0.15 }
+    }
+  ]
+  name "main_path"
+  boundingObject Box { size 3 32 0.15 }
+}
+
+# PATH/ROAD 2 (Cross path - light brown)
+Solid {
+  translation 0 0 0.01
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.68 0.58 0.42 }
+      }
+      geometry Box { size 38 2.5 0.15 }
+    }
+  ]
+  name "cross_path"
+  boundingObject Box { size 38 2.5 0.15 }
+}
+
+# === CROP PLOT 1 (Left - Dark green crops) ===
+Solid {
+  translation -10 -9 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.20 0.50 0.12 }
+      }
+      geometry Box { size 5 6 0.8 }
+    }
+  ]
+  name "plot_1_crops"
+  boundingObject Box { size 5 6 0.8 }
+}
+
+# Plot 1 marker pole
+Solid {
+  translation -8 -12 0.6
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/wood.jpg"]
+        }
+        roughness 0.8
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 1 2
+        }
+      }
+      geometry Cylinder { height 1.2 radius 0.15 }
+    }
+  ]
+  name "plot_1_marker"
+  boundingObject Cylinder { height 1.2 radius 0.15 }
+}
+
+# === CROP PLOT 2 (Middle-left - Light green crops) ===
+Solid {
+  translation -10 7 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.28 0.62 0.18 }
+      }
+      geometry Box { size 5 6 0.8 }
+    }
+  ]
+  name "plot_2_crops"
+  boundingObject Box { size 5 6 0.8 }
+}
+
+# Plot 2 marker pole
+Solid {
+  translation -8 10.5 0.6
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/wood.jpg"]
+        }
+        roughness 0.8
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 1 2
+        }
+      }
+      geometry Cylinder { height 1.2 radius 0.15 }
+    }
+  ]
+  name "plot_2_marker"
+  boundingObject Cylinder { height 1.2 radius 0.15 }
+}
+
+# === CROP PLOT 3 (Middle-right - Yellow-green crops) ===
+Solid {
+  translation 10 -9 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.32 0.58 0.22 }
+      }
+      geometry Box { size 5 6 0.8 }
+    }
+  ]
+  name "plot_3_crops"
+  boundingObject Box { size 5 6 0.8 }
+}
+
+# Plot 3 marker pole
+Solid {
+  translation 12 -12 0.6
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/wood.jpg"]
+        }
+        roughness 0.8
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 1 2
+        }
+      }
+      geometry Cylinder { height 1.2 radius 0.15 }
+    }
+  ]
+  name "plot_3_marker"
+  boundingObject Cylinder { height 1.2 radius 0.15 }
+}
+
+# === CROP PLOT 4 (Right - Deep green crops) ===
+Solid {
+  translation 10 7 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.25 0.55 0.15 }
+      }
+      geometry Box { size 5 6 0.8 }
+    }
+  ]
+  name "plot_4_crops"
+  boundingObject Box { size 5 6 0.8 }
+}
+
+# Plot 4 marker pole
+Solid {
+  translation 12 10.5 0.6
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/wood.jpg"]
+        }
+        roughness 0.8
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 1 2
+        }
+      }
+      geometry Cylinder { height 1.2 radius 0.15 }
+    }
+  ]
+  name "plot_4_marker"
+  boundingObject Cylinder { height 1.2 radius 0.15 }
+}
+
+# === HAY BALES (Golden straw color) ===
+
+Solid {
+  translation -14 -8 0.75
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.88 0.80 0.45 }
+      }
+      geometry Cylinder { height 1.4 radius 0.8 }
+    }
+  ]
+  name "haybale_1"
+  boundingObject Cylinder { height 1.4 radius 0.8 }
+}
+
+Solid {
+  translation 14 10 0.75
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.85 0.77 0.40 }
+      }
+      geometry Cylinder { height 1.4 radius 0.8 }
+    }
+  ]
+  name "haybale_2"
+  boundingObject Cylinder { height 1.4 radius 0.8 }
+}
+
+# === FARM EQUIPMENT ===
+
+# TRACTOR (Red engine, green body)
+Solid {
+  translation 16 -10 0.8
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.85 0.15 0.10 }
+      }
+      geometry Box { size 3.0 2.0 1.6 }
+    }
+  ]
+  name "tractor"
+  boundingObject Box { size 3.0 2.0 1.6 }
+}
+
+# PLOW ATTACHMENT (Black metal)
+Solid {
+  translation 18 -10 0.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/metal.jpg"]
+        }
+        normalMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/metal_normal.jpg"]
+        }
+        roughness 0.5
+        metalness 0.8
+        textureTransform TextureTransform {
+          scale 2 1
+        }
+      }
+      geometry Box { size 1.8 0.6 1.0 }
+    }
+  ]
+  name "plow"
+  boundingObject Box { size 1.8 0.6 1.0 }
+}
+
+# === WATER IRRIGATION ===
+
+# Main water tank (Steel blue)
+Solid {
+  translation -16 12 1.2
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.25 0.50 0.85 }
+      }
+      geometry Cylinder { height 2.4 radius 1.0 }
+    }
+  ]
+  name "water_tank"
+  boundingObject Cylinder { height 2.4 radius 1.0 }
+}
+
+# Irrigation pump (Dark gray)
+Solid {
+  translation -17 11 0.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/metal.jpg"]
+        }
+        normalMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/metal_normal.jpg"]
+        }
+        roughness 0.4
+        metalness 0.9
+        textureTransform TextureTransform {
+          scale 1 1
+        }
+      }
+      geometry Box { size 0.6 0.8 1.0 }
+    }
+  ]
+  name "pump"
+  boundingObject Box { size 0.6 0.8 1.0 }
+}
+
+# === STORAGE HUT (Weathered brown) ===
+Solid {
+  translation 15 12 0.9
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/old_wood.jpg"]
+        }
+        roughness 0.9
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 2 2
+        }
+      }
+      geometry Box { size 2.2 2.0 1.8 }
+    }
+  ]
+  name "storage_hut"
+  boundingObject Box { size 2.2 2.0 1.8 }
+}
+
+# === SCARECROW (Standing figure) ===
+Solid {
+  translation 6 -13 0.8
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.75 0.65 0.50 }
+      }
+      geometry Box { size 0.4 0.3 1.6 }
+    }
+  ]
+  name "scarecrow"
+  boundingObject Box { size 0.4 0.3 1.6 }
+}
+
+# === FENCE POST ROW (Wooden posts) ===
+Solid {
+  translation -18 5 0.4
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/wood.jpg"]
+        }
+        roughness 0.8
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 4 2
+        }
+      }
+      geometry Box { size 20 0.3 0.8 }
+    }
+  ]
+  name "fence"
+  boundingObject Box { size 20 0.3 0.8 }
+}
+
+# === TREES (Tall shade trees along border) ===
+# Tree 1 - trunk
+Solid {
+  translation -17 -14 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.45 0.30 0.15 }
+      }
+      geometry Cylinder { height 3.0 radius 0.2 }
+    }
+  ]
+  name "tree_1_trunk"
+  boundingObject Cylinder { height 3.0 radius 0.2 }
+}
+
+# Tree 1 - canopy
+Solid {
+  translation -17 -14 3.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.15 0.45 0.10 }
+      }
+      geometry Sphere { radius 1.5 }
+    }
+  ]
+  name "tree_1_canopy"
+}
+
+# Tree 2 - trunk
+Solid {
+  translation 17 14 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.48 0.32 0.18 }
+      }
+      geometry Cylinder { height 3.0 radius 0.2 }
+    }
+  ]
+  name "tree_2_trunk"
+  boundingObject Cylinder { height 3.0 radius 0.2 }
+}
+
+# Tree 2 - canopy
+Solid {
+  translation 17 14 3.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.18 0.48 0.12 }
+      }
+      geometry Sphere { radius 1.8 }
+    }
+  ]
+  name "tree_2_canopy"
+}
+
+# Tree 3
+Solid {
+  translation -17 10 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.42 0.28 0.14 }
+      }
+      geometry Cylinder { height 3.0 radius 0.18 }
+    }
+  ]
+  name "tree_3_trunk"
+  boundingObject Cylinder { height 3.0 radius 0.18 }
+}
+
+Solid {
+  translation -17 10 3.3
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.20 0.52 0.14 }
+      }
+      geometry Sphere { radius 1.4 }
+    }
+  ]
+  name "tree_3_canopy"
+}
+
+# === WEATHER STATION (Pole + instrument box) ===
+Solid {
+  translation 16 -14 1.0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.7 0.7 0.72 specularColor 0.5 0.5 0.5 }
+      }
+      geometry Cylinder { height 2.0 radius 0.06 }
+    }
+  ]
+  name "weather_station_pole"
+  boundingObject Cylinder { height 2.0 radius 0.06 }
+}
+
+Solid {
+  translation 16 -14 2.15
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.85 0.85 0.88 }
+      }
+      geometry Box { size 0.3 0.3 0.25 }
+    }
+  ]
+  name "weather_station_box"
+}
+
+# === BIRD HOUSE ===
+Solid {
+  translation -6 14 1.8
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.55 0.35 0.18 }
+      }
+      geometry Box { size 0.3 0.3 0.35 }
+    }
+  ]
+  name "birdhouse"
+}
+
+# === COMPOST HEAP ===
+Solid {
+  translation 14 -14 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.38 0.30 0.18 }
+      }
+      geometry Sphere { radius 0.8 }
+    }
+  ]
+  name "compost_heap"
+  boundingObject Sphere { radius 0.8 }
+}
+
+# === WHEELBARROW ===
+Solid {
+  translation -14 3 0.3
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.2 0.55 0.15 }
+      }
+      geometry Box { size 0.8 0.5 0.4 }
+    }
+  ]
+  name "wheelbarrow"
+  boundingObject Box { size 0.8 0.5 0.4 }
+}
+
+# === DELIVERY ROBOT (SURGE - Realistic TurtleBot3 with Webots Controller) ===
+Robot {
+  supervisor TRUE
+  translation -3 -14 0.1
+  rotation 0 0 1 0
+  name "SurgeBot"
+  controller "surge_robot"
+  children [
+    # GPS sensor for position tracking
+    GPS {
+      name "gps"
+    }
+    # Compass sensor for orientation
+    Compass {
+      name "compass"
+    }
+    # Camera for first-person view
+    Camera {
+      translation 0.15 0 0.05
+      rotation 0 0 1 0
+      name "camera"
+      fieldOfView 1.047
+      width 320
+      height 240
+    }
+    # Main body (rounded)
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.1 0.1 0.15 }
+      }
+      geometry Box { size 0.32 0.32 0.14 }
+    }
+    # Top plate
+    Transform {
+      translation 0 0 0.09
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.15 0.15 0.20 }
+          }
+          geometry Box { size 0.35 0.35 0.02 }
+        }
+      ]
+    }
+    # Left wheel
+    Solid {
+      translation -0.165 0.10 0.055
+      rotation 0 1 0 0
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.05 0.05 0.08 }
+          }
+          geometry Cylinder { height 0.015 radius 0.055 }
+        }
+      ]
+      name "left_wheel"
+      boundingObject Cylinder { height 0.015 radius 0.055 }
+    }
+    # Right wheel
+    Solid {
+      translation -0.165 -0.10 0.055
+      rotation 0 1 0 0
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.05 0.05 0.08 }
+          }
+          geometry Cylinder { height 0.015 radius 0.055 }
+        }
+      ]
+      name "right_wheel"
+      boundingObject Cylinder { height 0.015 radius 0.055 }
+    }
+    # Front caster wheel
+    Solid {
+      translation 0.12 0 0.01
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.25 0.25 0.28 }
+          }
+          geometry Sphere { radius 0.015 }
+        }
+      ]
+      name "caster_wheel"
+      boundingObject Sphere { radius 0.015 }
+    }
+    # Sensor tower (front)
+    Transform {
+      translation 0.14 0 0.12
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.2 0.2 0.25 }
+          }
+          geometry Cylinder { height 0.08 radius 0.02 }
+        }
+      ]
+    }
+    # Blue indicator light
+    Transform {
+      translation 0.12 0 0.18
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.1 0.6 0.9 }
+          }
+          geometry Sphere { radius 0.015 }
+        }
+      ]
+    }
+  ]
+  boundingObject Box { size 0.32 0.32 0.14 }
+}

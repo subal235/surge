@@ -1,0 +1,796 @@
+#VRML_SIM R2025a utf8
+
+WorldInfo {
+  title "SURGE Warehouse - Aggressive Robot Stress Test"
+  basicTimeStep 32
+  contactProperties [
+    ContactProperties {
+      coulombFriction [0.7]
+    }
+  ]
+}
+
+Viewpoint {
+  position -5 -15 12
+  orientation 0.7071 0.7071 0 2.35619
+  follow "SurgeBot"
+  followType "None"
+  followSmoothness 0.1
+}
+
+Background {
+  skyColor [0.45 0.65 0.95]
+  luminosity 1.0
+}
+
+DirectionalLight {
+  direction 0.5 0.5 -1
+  intensity 1.0
+  castShadows TRUE
+}
+
+DirectionalLight {
+  direction -0.5 -0.5 -1
+  intensity 0.5
+  castShadows FALSE
+}
+
+# Industrial overhead lights
+PointLight {
+  attenuation 0 0 0.06
+  intensity 2.0
+  location 0 0 5.0
+  color 1.0 0.95 0.85
+}
+
+PointLight {
+  attenuation 0 0 0.08
+  intensity 1.0
+  location -8 5 4.5
+  color 1.0 0.95 0.85
+}
+
+PointLight {
+  attenuation 0 0 0.08
+  intensity 1.0
+  location 8 -5 4.5
+  color 1.0 0.95 0.85
+}
+
+# WAREHOUSE FLOOR (Industrial concrete gray)
+Solid {
+  translation 0 0 -0.1
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/concrete.jpg"]
+        }
+        roughness 0.8
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 8 8
+        }
+      }
+      geometry Box { size 28 24 0.2 }
+    }
+  ]
+  name "floor"
+  boundingObject Box { size 28 24 0.2 }
+}
+
+# FLOOR MARKING STRIPE (Yellow safety line)
+Solid {
+  translation 0 10 0.01
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 1.0 0.95 0.2 }
+      }
+      geometry Box { size 2 24 0.15 }
+    }
+  ]
+  name "safety_stripe"
+  boundingObject Box { size 2 24 0.15 }
+}
+
+# === BOUNDARY WALLS ===
+# North wall
+Solid {
+  translation 0 12 1.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/brick_wall.jpg"]
+        }
+        roughness 0.9
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 4 2
+        }
+      }
+      geometry Box { size 28 0.3 3 }
+    }
+  ]
+  name "wall_north"
+  boundingObject Box { size 28 0.3 3 }
+}
+
+# South wall
+Solid {
+  translation 0 -12 1.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/brick_wall.jpg"]
+        }
+        roughness 0.9
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 4 2
+        }
+      }
+      geometry Box { size 28 0.3 3 }
+    }
+  ]
+  name "wall_south"
+  boundingObject Box { size 28 0.3 3 }
+}
+
+# East wall
+Solid {
+  translation 14 0 1.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/brick_wall.jpg"]
+        }
+        roughness 0.9
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 4 2
+        }
+      }
+      geometry Box { size 0.3 24 3 }
+    }
+  ]
+  name "wall_east"
+  boundingObject Box { size 0.3 24 3 }
+}
+
+# West wall
+Solid {
+  translation -14 0 1.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/brick_wall.jpg"]
+        }
+        roughness 0.9
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 4 2
+        }
+      }
+      geometry Box { size 0.3 24 3 }
+    }
+  ]
+  name "wall_west"
+  boundingObject Box { size 0.3 24 3 }
+}
+
+# === METAL SHELVING RACKS (Industrial brown) ===
+
+# SHELF ROW 1
+Solid {
+  translation -9 5 1.0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/metal.jpg"]
+        }
+        normalMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/metal_normal.jpg"]
+        }
+        roughness 0.4
+        metalness 0.9
+        textureTransform TextureTransform {
+          scale 2 2
+        }
+      }
+      geometry Box { size 1.5 6 2.0 }
+    }
+  ]
+  name "shelf_1"
+  boundingObject Box { size 1.5 6 2.0 }
+}
+
+# SHELF ROW 2
+Solid {
+  translation -5 5 1.0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/metal.jpg"]
+        }
+        normalMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/metal_normal.jpg"]
+        }
+        roughness 0.4
+        metalness 0.9
+        textureTransform TextureTransform {
+          scale 2 2
+        }
+      }
+      geometry Box { size 1.5 6 2.0 }
+    }
+  ]
+  name "shelf_2"
+  boundingObject Box { size 1.5 6 2.0 }
+}
+
+# SHELF ROW 3
+Solid {
+  translation -1 5 1.0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/metal.jpg"]
+        }
+        normalMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/metal_normal.jpg"]
+        }
+        roughness 0.4
+        metalness 0.9
+        textureTransform TextureTransform {
+          scale 2 2
+        }
+      }
+      geometry Box { size 1.5 6 2.0 }
+    }
+  ]
+  name "shelf_3"
+  boundingObject Box { size 1.5 6 2.0 }
+}
+
+# SHELF ROW 4
+Solid {
+  translation 3 5 1.0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/metal.jpg"]
+        }
+        normalMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/metal_normal.jpg"]
+        }
+        roughness 0.4
+        metalness 0.9
+        textureTransform TextureTransform {
+          scale 2 2
+        }
+      }
+      geometry Box { size 1.5 6 2.0 }
+    }
+  ]
+  name "shelf_4"
+  boundingObject Box { size 1.5 6 2.0 }
+}
+
+# === CARDBOARD BOXES (Stacked) ===
+
+# Box stack 1 (Left side)
+Solid {
+  translation -10 -3 0.3
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/cardboard.jpg"]
+        }
+        roughness 0.9
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 1 1
+        }
+      }
+      geometry Box { size 0.6 0.6 0.6 }
+    }
+  ]
+  name "box_1a"
+  boundingObject Box { size 0.6 0.6 0.6 }
+}
+
+Solid {
+  translation -10 -3 0.95
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/cardboard.jpg"]
+        }
+        roughness 0.9
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 1 1
+        }
+      }
+      geometry Box { size 0.6 0.6 0.6 }
+    }
+  ]
+  name "box_1b"
+  boundingObject Box { size 0.6 0.6 0.6 }
+}
+
+# Box stack 2 (Right side)
+Solid {
+  translation 7 -4 0.3
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/cardboard.jpg"]
+        }
+        roughness 0.9
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 1 1
+        }
+      }
+      geometry Box { size 0.6 0.6 0.6 }
+    }
+  ]
+  name "box_2a"
+  boundingObject Box { size 0.6 0.6 0.6 }
+}
+
+Solid {
+  translation 7 -4 0.95
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/cardboard.jpg"]
+        }
+        roughness 0.9
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 1 1
+        }
+      }
+      geometry Box { size 0.6 0.6 0.6 }
+    }
+  ]
+  name "box_2b"
+  boundingObject Box { size 0.6 0.6 0.6 }
+}
+
+# === YELLOW FORKLIFT (Heavy machinery) ===
+Solid {
+  translation 8 0 0.6
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 1.0 0.85 0.0 }
+      }
+      geometry Box { size 1.3 0.9 1.2 }
+    }
+  ]
+  name "forklift"
+  boundingObject Box { size 1.3 0.9 1.2 }
+}
+
+# === PALLET JACK (Orange safety color) ===
+Solid {
+  translation -7 -8 0.35
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 1.0 0.55 0.1 }
+      }
+      geometry Box { size 1.0 1.2 0.7 }
+    }
+  ]
+  name "pallet_jack"
+  boundingObject Box { size 1.0 1.2 0.7 }
+}
+
+# === LOADING DOCK EDGE (Dark red-brown) ===
+Solid {
+  translation 13 8 0.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url ["https://raw.githubusercontent.com/cyberbotics/webots/master/projects/default/worlds/textures/wood.jpg"]
+        }
+        roughness 0.7
+        metalness 0.0
+        textureTransform TextureTransform {
+          scale 2 2
+        }
+      }
+      geometry Box { size 1.0 6 1.0 }
+    }
+  ]
+  name "dock_edge"
+  boundingObject Box { size 1.0 6 1.0 }
+}
+
+# === INVENTORY KIOSK (Dark gray) ===
+Solid {
+  translation 11 -9 0.6
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.25 0.25 0.28 }
+      }
+      geometry Box { size 0.8 0.5 1.2 }
+    }
+  ]
+  name "inventory_kiosk"
+  boundingObject Box { size 0.8 0.5 1.2 }
+}
+
+# === STORAGE BINS (Blue plastic) ===
+Solid {
+  translation 3 -7 0.35
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.15 0.45 0.8 }
+      }
+      geometry Box { size 1.0 1.0 0.7 }
+    }
+  ]
+  name "storage_bin_1"
+  boundingObject Box { size 1.0 1.0 0.7 }
+}
+
+Solid {
+  translation 4.5 -7 0.35
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.10 0.35 0.70 }
+      }
+      geometry Box { size 1.0 1.0 0.7 }
+    }
+  ]
+  name "storage_bin_2"
+  boundingObject Box { size 1.0 1.0 0.7 }
+}
+
+# === ADDITIONAL SAFETY STRIPE (Red hazard zone) ===
+Solid {
+  translation 0 -10 0.015
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.9 0.15 0.1
+          emissiveColor 0.15 0.02 0.01
+        }
+      }
+      geometry Box { size 28 0.15 0.01 }
+    }
+  ]
+  name "hazard_stripe"
+}
+
+# === CEILING (Industrial metal) ===
+Solid {
+  translation 0 0 3.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.60 0.62 0.65 }
+      }
+      geometry Box { size 28 24 0.08 }
+    }
+  ]
+  name "ceiling"
+}
+
+# === INDUSTRIAL COLUMNS ===
+Solid {
+  translation -10 -8 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.4 0.4 0.42 specularColor 0.5 0.5 0.5 }
+      }
+      geometry Cylinder { height 3 radius 0.18 }
+    }
+  ]
+  name "column_1"
+  boundingObject Cylinder { height 3 radius 0.18 }
+}
+
+Solid {
+  translation 10 -8 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.4 0.4 0.42 specularColor 0.5 0.5 0.5 }
+      }
+      geometry Cylinder { height 3 radius 0.18 }
+    }
+  ]
+  name "column_2"
+  boundingObject Cylinder { height 3 radius 0.18 }
+}
+
+Solid {
+  translation -10 8 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.4 0.4 0.42 specularColor 0.5 0.5 0.5 }
+      }
+      geometry Cylinder { height 3 radius 0.18 }
+    }
+  ]
+  name "column_3"
+  boundingObject Cylinder { height 3 radius 0.18 }
+}
+
+Solid {
+  translation 10 8 1.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.4 0.4 0.42 specularColor 0.5 0.5 0.5 }
+      }
+      geometry Cylinder { height 3 radius 0.18 }
+    }
+  ]
+  name "column_4"
+  boundingObject Cylinder { height 3 radius 0.18 }
+}
+
+# === FIRE EXTINGUISHER ===
+Solid {
+  translation -13.6 0 0.7
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.92 0.08 0.05 }
+      }
+      geometry Cylinder { height 0.5 radius 0.09 }
+    }
+  ]
+  name "fire_extinguisher"
+}
+
+# === EXIT SIGNS (Glowing green) ===
+Solid {
+  translation -13.6 -6 2.6
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.1 0.9 0.2
+          emissiveColor 0.05 0.5 0.1
+        }
+      }
+      geometry Box { size 0.05 0.8 0.3 }
+    }
+  ]
+  name "exit_sign_1"
+}
+
+Solid {
+  translation 13.6 6 2.6
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.1 0.9 0.2
+          emissiveColor 0.05 0.5 0.1
+        }
+      }
+      geometry Box { size 0.05 0.8 0.3 }
+    }
+  ]
+  name "exit_sign_2"
+}
+
+# === CONVEYOR BELT (Gray metal track) ===
+Solid {
+  translation -3 -6 0.45
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.35 0.35 0.38 specularColor 0.5 0.5 0.5 }
+      }
+      geometry Box { size 6 0.6 0.9 }
+    }
+  ]
+  name "conveyor_belt"
+  boundingObject Box { size 6 0.6 0.9 }
+}
+
+# === WOODEN PALLETS ===
+Solid {
+  translation -9 -3 0.08
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.65 0.50 0.30 }
+      }
+      geometry Box { size 1.2 1.0 0.15 }
+    }
+  ]
+  name "pallet_1"
+  boundingObject Box { size 1.2 1.0 0.15 }
+}
+
+Solid {
+  translation 5 -3 0.08
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.60 0.48 0.28 }
+      }
+      geometry Box { size 1.2 1.0 0.15 }
+    }
+  ]
+  name "pallet_2"
+  boundingObject Box { size 1.2 1.0 0.15 }
+}
+
+# === FLOOR ZONE MARKINGS ===
+# Loading zone (blue square outline)
+Solid {
+  translation 12 8 0.012
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.15 0.35 0.85
+          emissiveColor 0.03 0.08 0.2
+        }
+      }
+      geometry Box { size 4 4 0.01 }
+    }
+  ]
+  name "loading_zone_marker"
+}
+
+# Dispatch zone (green)
+Solid {
+  translation -12 -8 0.012
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.1 0.7 0.2
+          emissiveColor 0.02 0.15 0.04
+        }
+      }
+      geometry Box { size 3 3 0.01 }
+    }
+  ]
+  name "dispatch_zone_marker"
+}
+
+# === ROBOT (SURGE - Realistic TurtleBot3 style with Webots Controller) ===
+Robot {
+  supervisor TRUE
+  translation -2 -10 0.1
+  rotation 0 0 1 0
+  name "SurgeBot"
+  controller "aggressive_robot"
+  children [
+    # GPS sensor for position tracking
+    GPS {
+      name "gps"
+    }
+    # Compass sensor for orientation
+    Compass {
+      name "compass"
+    }
+    # Camera for first-person view
+    Camera {
+      translation 0.15 0 0.05
+      rotation 0 0 1 0
+      name "camera"
+      fieldOfView 1.047
+      width 320
+      height 240
+    }
+    # Main body (rounded)
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.1 0.1 0.15 }
+      }
+      geometry Box { size 0.32 0.32 0.14 }
+    }
+    # Top plate
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.15 0.15 0.20 }
+      }
+      geometry Box { size 0.35 0.35 0.02 }
+      translation 0 0 0.09
+    }
+    # Left wheel
+    Solid {
+      translation -0.165 0.10 0.055
+      rotation 0 1 0 0
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.05 0.05 0.08 }
+          }
+          geometry Cylinder { height 0.015 radius 0.055 }
+        }
+      ]
+      name "left_wheel"
+      boundingObject Cylinder { height 0.015 radius 0.055 }
+    }
+    # Right wheel
+    Solid {
+      translation -0.165 -0.10 0.055
+      rotation 0 1 0 0
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.05 0.05 0.08 }
+          }
+          geometry Cylinder { height 0.015 radius 0.055 }
+        }
+      ]
+      name "right_wheel"
+      boundingObject Cylinder { height 0.015 radius 0.055 }
+    }
+    # Front caster wheel
+    Solid {
+      translation 0.12 0 0.01
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.25 0.25 0.28 }
+          }
+          geometry Sphere { radius 0.015 }
+        }
+      ]
+      name "caster_wheel"
+      boundingObject Sphere { radius 0.015 }
+    }
+    # Sensor tower (front)
+    Transform {
+      translation 0.14 0 0.12
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.2 0.2 0.25 }
+          }
+          geometry Cylinder { height 0.08 radius 0.02 }
+        }
+      ]
+    }
+    # Blue indicator light
+    Transform {
+      translation 0.12 0 0.18
+      children [
+        Shape {
+          appearance Appearance {
+            material Material { diffuseColor 0.1 0.6 0.9 }
+          }
+          geometry Sphere { radius 0.015 }
+        }
+      ]
+    }
+  ]
+  boundingObject Box { size 0.32 0.32 0.14 }
+}
